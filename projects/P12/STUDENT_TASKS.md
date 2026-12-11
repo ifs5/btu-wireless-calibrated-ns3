@@ -15,6 +15,8 @@ Eğitmen iki AP, onlara bağlı iki ayrı STA kümesi, aynı-kanal UDP, P0/P1 ve
 ## 3. Öğrencinin geliştireceği işlev
 Same/separate channel planını uygula, gerçek BSSID/association kontrolü ekle, BSS başına throughput/PDR CSV üret.
 
+Grup 9 ve 10 için ortak [mekanizma kabul kontrol listesi](../../docs/P12_ACCEPTANCE_CHECKLIST.md) uygulanacaktır.
+
 Bu işlev için **kaynak kodu** ve kullanılan derleme/çalıştırma komutu saklanmalıdır; yalnız hazır script/matrix koşturmak tamamlanmış proje değildir.
 
 ## 4. Kabul testi
