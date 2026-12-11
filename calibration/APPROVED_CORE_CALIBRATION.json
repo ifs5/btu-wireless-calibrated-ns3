@@ -1,0 +1,10 @@
+{
+  "schema_version": "coursework-1.0",
+  "status": "approved_for_coursework",
+  "calibration_id": "class_calibration_v1",
+  "sha256": "9c1e8ce7111a1252e6360a08464b6692c28d760ea0e1e20afe4539342f81a3c3",
+  "transfer_policy_id": "transfer_24_to_5ghz_v1",
+  "transfer_sha256": "9444721b4245f48b2ea4dd0a7a08bd2bddc2e438be82047fb8f9d839f1a5ab09",
+  "usage_scope": "only_instructor_approved_coursework_5ghz_same_n_transfer",
+  "note": "Integrity lock, NOT a scientific validation or cryptographic signature"
+}
