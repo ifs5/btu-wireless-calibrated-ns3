@@ -1,0 +1,58 @@
+name: Active common projects - real ns-3.48 pilot audit
+
+on:
+  push:
+    paths:
+      - 'ns3/btu-calibrated-wifi.cc'
+      - 'scripts/student_pilot.py'
+      - 'scripts/run_matrix.py'
+      - 'projects/P01/matrix.json'
+      - 'projects/P02/matrix.json'
+      - 'projects/P04/matrix.json'
+      - 'projects/P05/matrix.json'
+      - 'projects/P06/matrix.json'
+      - 'projects/P08/matrix.json'
+      - 'projects/P09/matrix.json'
+      - '.github/workflows/common-active-ns3-smoke.yml'
+  workflow_dispatch:
+
+jobs:
+  common-real-ns3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official ns-3.48
+        run: |
+          curl -fL --retry 3 -o ns-3.48.tar.bz2 https://www.nsnam.org/release/ns-3.48.tar.bz2
+          tar xjf ns-3.48.tar.bz2
+      - name: Configure minimal Wi-Fi dependencies
+        run: |
+          cd ns-3.48
+          ./ns3 configure --disable-examples --disable-tests --enable-modules=core,network,mobility,wifi,internet,applications,flow-monitor
+      - name: Compile shared C++ starter
+        run: |
+          cp ns3/btu-calibrated-wifi.cc ns-3.48/scratch/
+          cd ns-3.48
+          ./ns3 build scratch/btu-calibrated-wifi
+      - name: Real P0/P1 pilot for all seven assigned common projects
+        run: |
+          set -euo pipefail
+          for project in P01 P02 P04 P05 P06 P08 P09; do
+            echo "===== ${project} actual ns-3.48 P0/P1 pilot ====="
+            python3 scripts/student_pilot.py --ns3-root "$GITHUB_WORKSPACE/ns-3.48" --project "$project"
+            test -f "results/${project}_pilot_check.json"
+          done
+          python3 - <<'PY'
+          import csv,json,pathlib
+          results={}
+          for project in ("P01","P02","P04","P05","P06","P08","P09"):
+              root=pathlib.Path("results")
+              info=json.loads((root/f"{project}_pilot_check.json").read_text())
+              rows=list(csv.DictReader((root/f"{project}_pilot.csv").open()))
+              assert info["status"]=="pilot_pass"
+              assert len(rows)==(4 if project=="P09" else 2)
+              assert all(float(r["aggregate_throughput_mbps"])>0 for r in rows)
+              results[project]={"count":len(rows),"bands":sorted({r["band_ghz"] for r in rows})}
+          print("ACTIVE_COMMON_PILOT_PASS",json.dumps(results,sort_keys=True))
+          PY
