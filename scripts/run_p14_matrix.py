@@ -138,8 +138,15 @@ def verify_csv(path: Path, jobs):
         tp = float(row["voice_throughput_mbps"]) + float(row["be_throughput_mbps"])
         if not math.isclose(tp, float(row["aggregate_throughput_mbps"]), abs_tol=1e-4):
             raise P14RunError(f"{sid}: voice+BE throughput aggregate ile uyuşmuyor")
-        if float(row["voice_load_mbps_per_sta"]) <= 0 or float(row["be_load_mbps_per_sta"]) <= 0:
-            raise P14RunError(f"{sid}: trafik sınıfı yükü pozitif olmalı")
+        baseline_load = float(opts["offeredLoadMbpsPerSta"])
+        voice_load = float(row["voice_load_mbps_per_sta"])
+        be_load = float(row["be_load_mbps_per_sta"])
+        if not math.isclose(voice_load, baseline_load, abs_tol=1e-6):
+            raise P14RunError(f"{sid}: voice load frozen offeredLoadMbpsPerSta={baseline_load} sabit kalmalı")
+        if mix == "lightBE" and not math.isclose(be_load, baseline_load, abs_tol=1e-6):
+            raise P14RunError(f"{sid}: lightBE offered load frozen {baseline_load} Mbps/STA olmalı")
+        if be_load <= 0:
+            raise P14RunError(f"{sid}: BE yükü pozitif olmalı")
         for prefix in ("voice", "be"):
             if float(row[f"{prefix}_rx_packets"]) > float(row[f"{prefix}_tx_packets"]) + 1e-9:
                 raise P14RunError(f"{sid}: rx packets > tx packets")
