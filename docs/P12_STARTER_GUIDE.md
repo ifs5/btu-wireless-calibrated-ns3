@@ -80,6 +80,8 @@ Bu otomasyon **yalnız CSV kimlik/parametre, temel metrik aralığı, bütünlü
 
 Mevcut 10 STA × 2 Mbps/STA yük altında P0/P1 aynı-kanal throughput değerleri hemen hemen aynıdır (**yaklaşık 20.46 Mbps**). Bunun nedeni trafik yükünün her zaman WLAN'ı doyurmamasıdır. **Öğrenci same/separate karşılaştırmasında mutlaka belirli büyüklükte ceza veya kazanım bulmak zorunda değildir.** Ek yüksek trafik yükü deneyleri yapılacaksa **core 20 koşuluk matrise dokunulmadan**, ayrı `exploratory` etiketli uzantı olarak raporlanabilir. Kaynağın beacon jitter özelliği iki AP'nin beacon yayınlarının yapay biçimde sürekli aynı ana denk gelmesini engellemek için etkinleştirilmiştir.
 
+**Metrik birimi:** Bu temel CSV'deki `aggregate_throughput_mbps`, `FlowMonitor.rxBytes` ile **IP katmanında** hesaplanır; UDP/IP başlık byte'larını içerir. Bu nedenle uygulama katmanında 10 × 2 Mbps yük verilse de IP-katmanı throughput yaklaşık 20,46 Mbps görünebilir. Bunu uygulama katmanı *goodput* veya MAC/PHY kapasitesi olarak etiketlemeyin; per-BSS karşılaştırmada metrik tanımını tutarlı tutun.
+
 ## 6. Öğrenci teslim kabul listesi
 
 Her iki P12 grubunun aynı ölçütlerle değerlendirilmesi için [P12 kabul kontrol listesi](P12_ACCEPTANCE_CHECKLIST.md) kullanılacaktır. Liste kaynak kodu değil, doğrulama ve teslim gereksinimlerini içerir.
