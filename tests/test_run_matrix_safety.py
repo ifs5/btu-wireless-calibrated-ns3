@@ -171,6 +171,67 @@ class MatrixSafetyTests(unittest.TestCase):
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual(len(special.read_text().splitlines()),5)
 
+    def _set_coursework_calibration(self):
+        coursework = {
+            'schema_version':'coursework-1.0',
+            'calibration_id':'class_calibration_v1',
+            'status':'APPROVED_FOR_TEACHING_ONLY',
+            'data_origin':'single_source_24ghz_direct_dbm',
+            'band_ghz':2.4,
+            'unit_count':1,
+            'reference_loss_db':40.052008,
+            'n_textbook':2.0,'n_median':2.318706,
+            'n_q1':2.181795,'n_q3':2.632628}
+        self.approved.write_text(json.dumps(coursework))
+        transfer = {
+            'status':'APPROVED_FOR_TEACHING_ONLY',
+            'source_calibration_id':'class_calibration_v1',
+            'policy':'equal_n_and_band_specific_friis_reference_loss',
+            'source_band_ghz':2.4,
+            'target_band_ghz':5.0,
+            'reference_loss_target_db':46.427183,
+            'n_5_p0':2.0,'n_5_p1':2.318706,
+            'n_5_p2_sensitivity':2.181795,'n_5_p3_sensitivity':2.632628}
+        transfer_path=self.approved.parent/'transfer_24_to_5ghz_v1.json'
+        transfer_path.write_text(json.dumps(transfer))
+        self.lock.write_text(json.dumps({
+            'status':'approved_for_coursework',
+            'calibration_id':'class_calibration_v1',
+            'sha256':hashlib.sha256(self.approved.read_bytes()).hexdigest(),
+            'transfer_policy_id':'transfer_24_to_5ghz_v1',
+            'transfer_sha256':hashlib.sha256(transfer_path.read_bytes()).hexdigest(),
+            'usage_scope':'only_instructor_approved_coursework_5ghz_same_n_transfer'}))
+        mat=json.loads(self.matrix.read_text())
+        mat['base_args']['bandGHz']=5.0
+        mat['base_args']['referenceLossDb']=46.427183
+        self.matrix.write_text(json.dumps(mat))
+        return transfer_path
+
+    def test_coursework_24ghz_to_5ghz_profile_accepted(self):
+        self._set_coursework_calibration()
+        r=self.call(*self.approved_args())
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertTrue(self.output.exists())
+        self.assertIn('DERS PROFİLİ',r.stdout)
+
+    def test_coursework_transfer_tampering_rejected_before_build(self):
+        transfer=self._set_coursework_calibration()
+        transfer.write_text(transfer.read_text().replace('46.427183','44.427183'))
+        r=self.call(*self.approved_args())
+        self.assertNotEqual(r.returncode,0)
+        self.assertIn('SHA-256',r.stderr)
+        self.assertFalse((self.ns3/'calls.txt').exists())
+
+    def test_coursework_wrong_reference_loss_rejected(self):
+        self._set_coursework_calibration()
+        m=json.loads(self.matrix.read_text())
+        m['base_args']['referenceLossDb']=40.052008
+        self.matrix.write_text(json.dumps(m))
+        r=self.call(*self.approved_args())
+        self.assertNotEqual(r.returncode,0)
+        self.assertIn('Friis',r.stderr)
+        self.assertFalse((self.ns3/'calls.txt').exists())
+
     def test_specialized_project_refused(self):
         m=json.loads(self.matrix.read_text());m['runner']='specialized'
         self.matrix.write_text(json.dumps(m))
