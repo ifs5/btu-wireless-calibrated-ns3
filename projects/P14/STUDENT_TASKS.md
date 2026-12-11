@@ -10,7 +10,7 @@ Best-effort traffic aynı calibrated WLAN için rekabet ederken EDCA delay-sensi
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 Eğitmen QoS-capable 802.11ax AP–STA, iki **mantıksal UDP trafik ailesi**, `lightBE` ve P0/P1 içeren [minimum C++ iskeletini](../../ns3/p14-qos-starter.cc) yayımladı. [P14 başlangıç ve çalıştırma kılavuzu](../../docs/P14_STARTER_GUIDE.md).
 
-**Önemli:** Minimum kaynakta her iki trafik ailesi de varsayılan ToS ile çalışır; gerçek EDCA AC eşlemesi **henüz uygulanmış değildir**. `heavyBE` modu, MAC kuyruğu/AC kanıtı ve sınıf bazlı metrikler öğrenci görevidir. Eğitmen minimum C++ derleme/smoke kapısı ayrıca doğrulanıyor; kaynak yayımlanması başarı kanıtı değildir.
+**Önemli:** Minimum kaynakta her iki trafik ailesi de varsayılan ToS ile çalışır; gerçek EDCA AC eşlemesi **henüz uygulanmış değildir**. `heavyBE` modu, MAC kuyruğu/AC kanıtı ve sınıf bazlı metrikler öğrenci görevidir. **Eğitmen minimum başlangıcının gerçek ns-3.48 C++ build ve lightBE-P0/P1 UDP smoke sonucu PASS** ([CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48857399687)). Bu, öğrencinin geliştireceği ToS→AC, heavyBE ve per-class ölçümlerinin tamamlandığı anlamına gelmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 ToS/user priority→EDCA AC eşlemesini kodla; light/heavy BE offered load kontrolü ekle; trafik sınıfı bazlı gecikme/PDR/goodput ölç.

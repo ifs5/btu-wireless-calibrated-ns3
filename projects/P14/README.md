@@ -22,7 +22,7 @@ En az **P0 textbook propagation** (`n=2`) ile **P1 class-calibrated propagation*
 
 ## Starter
 
-**Minimum eğitmen kaynak kodu hazır:** [p14-qos-starter.cc](../../ns3/p14-qos-starter.cc) — QoS-enabled AP + 10 STA, iki mantıksal UDP ailesi, `lightBE` P0/P1. **Voice AC_VO'ya önceliklenmiş değildir**: ToS→AC eşlemesi, `heavyBE` yükü ve per-class metrikler öğrencinin görevidir. [Kılavuz](../../docs/P14_STARTER_GUIDE.md) · [Kabul listesi](../../docs/P14_ACCEPTANCE_CHECKLIST.md). Common runner kullanılmaz.
+**Minimum eğitmen kaynak kodu hazır:** [p14-qos-starter.cc](../../ns3/p14-qos-starter.cc) — QoS-enabled AP + 10 STA, iki mantıksal UDP ailesi, `lightBE` P0/P1. **Voice AC_VO'ya önceliklenmiş değildir**: ToS→AC eşlemesi, `heavyBE` yükü ve per-class metrikler öğrencinin görevidir. [Kılavuz](../../docs/P14_STARTER_GUIDE.md) · [Kabul listesi](../../docs/P14_ACCEPTANCE_CHECKLIST.md). Common runner kullanılmaz. Minimum kaynak **gerçek ns-3.48 P0/P1 smoke PASS** ([kanıt](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48857399687)); öğrenci mekanizması ve 20 koşu ayrıca doğrulanır.
 
 ## Optional +0…5 extension
 

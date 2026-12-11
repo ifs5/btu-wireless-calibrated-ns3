@@ -1,5 +1,7 @@
 # P14 — EDCA / QoS minimum starter ve öğrenci uygulama yönergesi
 
+> **11 Aralık 2026 — EĞİTMEN MİNİMUM STARTER: REAL ns-3.48 PASS.** GitHub Actions'da C++ derleme, iki gerçek `lightBE` P0/P1 UDP koşusu ve öğrenciye bırakılan `heavyBE` modunun fail-closed reddi doğrulandı. P0 **20.455533 Mbps / %99.961594 PDR**; P1 **20.456515 Mbps / %99.966395 PDR** (FlowMonitor **IP-katmanı** throughput). [Bağımsız gerçek ns-3.48 test kaydı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48857399687). Bu **gerçek ToS→AC eşlemesi veya voice önceliği kanıtı değildir**.
+
 **Atama:** Grup 7 (iki öğrenci). **Resmî deney:** 4 senaryo × 5 tekrar = **20 koşu**; mevcut `projects/P14/matrix.json` korunmuştur.
 
 > **Önemli pedagojik sınır:** Bu starter, Wi-Fi 6 QoS-capable MAC ile iki **mantıksal** trafik ailesinin (voice/delay-sensitive ve best-effort) UDP paketlerini çalıştırır. **Voice henüz EDCA'da öncelikli değildir:** starter tüm akışları varsayılan ToS ile gönderir, `AC_VO` ataması veya doğru MAC kuyruğundan geçtiğine dair kanıt vermez. Bunu öğrenciler uygulayacaktır. Eğitmen minimumunun PASS olması, EDCA etkinliği kanıtı değildir.
