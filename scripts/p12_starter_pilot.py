@@ -14,6 +14,7 @@ import hashlib
 import json
 import math
 import os
+import shlex
 from pathlib import Path
 import shutil
 import subprocess
@@ -141,7 +142,7 @@ def main() -> int:
                 f"--referenceLossDb={20 * math.log10(4 * math.pi * 5e9 / C):.6f} "
                 f"--pathLossExponent={n:.6f} --txPowerDbm=18 "
                 f"--offeredLoadMbpsPerSta=2 --packetSize=1200 --simulationTimeS=10 "
-                f"--seed=20261005 --run=1 --outputCsv={staged}"
+                f"--seed=20261005 --run=1 {shlex.quote(f'--outputCsv={staged}')}"
             )
             print(f"P12 baseline {sid} (n={n:.6f})", flush=True)
             subprocess.run(["./ns3", "run", command, "--no-build"], cwd=ns3, check=True)
