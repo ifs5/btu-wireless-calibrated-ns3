@@ -22,7 +22,7 @@ En az **P0 textbook propagation** (`n=2`) ile **P1 class-calibrated propagation*
 
 ## Starter
 
-Eğitmenin iki AP / iki STA kümesi / **aynı-kanal UDP + P0/P1** minimum C++ kaynağı hazırdır: [`ns3/p12-two-bss-starter.cc`](../../ns3/p12-two-bss-starter.cc). **Ayrı kanal modu ve BSS başına analiz bilerek hazır değildir**; öğrenci geliştirecek. Kaynak kod, pilot komutları, özel 20-koşu sürücüsü ve iş bölümü: [P12 başlangıç kılavuzu](../../docs/P12_STARTER_GUIDE.md). Ortak tek-AP runner ile çalıştırmayın.
+Eğitmenin iki AP / iki STA kümesi / **aynı-kanal UDP + P0/P1** minimum C++ kaynağı hazırdır: [`ns3/p12-two-bss-starter.cc`](../../ns3/p12-two-bss-starter.cc). **Ayrı kanal modu ve BSS başına analiz bilerek hazır değildir**; öğrenci geliştirecek. Kaynak kod, pilot komutları, özel 20-koşu sürücüsü ve iş bölümü: [P12 başlangıç kılavuzu](../../docs/P12_STARTER_GUIDE.md) ve [öğrenci kabul listesi](../../docs/P12_ACCEPTANCE_CHECKLIST.md). Ortak tek-AP runner ile çalıştırmayın.
 
 ## Optional +0…5 extension
 
