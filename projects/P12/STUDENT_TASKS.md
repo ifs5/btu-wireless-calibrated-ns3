@@ -8,9 +8,9 @@ Komşu same-channel BSS, separated-channel baseline’a göre performansı ne ka
 **Birincil değişken:** `channel plan` — seçilecek seviyeler zaten [matrix.json](matrix.json) içinde verilmiştir. Bunları değiştirmenize gerek yok.
 
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
-Eğitmen iki AP, onlara bağlı STA'lar, aynı-kanal UDP ve P0/P1 içeren minimum iki-BSS iskeleti sağlamalı; henüz yok.
+Eğitmen iki AP, onlara bağlı iki ayrı STA kümesi, aynı-kanal UDP, P0/P1 ve aggregate CSV içeren **[minimum P12 başlangıcını](../../ns3/p12-two-bss-starter.cc)** yayımladı. Kendi sisteminizde [P12 aynı-kanal pilotunu](../../docs/P12_STARTER_GUIDE.md) çalıştırabilirsiniz.
 
-**Önemli:** Özel starter bu aşamada henüz hazırlanmadı/derlenmedi; eğitmen dağıtılabilir asgari iskeleti doğrulamadan tam uygulamaya başlanmaz.
+**Önemli:** Bu yalnız çalışmaya başlama iskeletidir. `channelPlan=separate` bilerek çalışmaz; ayrı PHY kanalının uygulanması, gerçek BSSID/association kanıtı ve per-BSS sayaçları öğrencinin geliştirme görevidir. Ortak `run_matrix.py` P12 için kullanılmaz. Gerçek ns-3.48 merkezi CI kontrolü kapanana kadar derlenmiş/çalışır başlangıcın başarıyla doğrulandığı iddia edilmeyecektir.
 
 ## 3. Öğrencinin geliştireceği işlev
 Same/separate channel planını uygula, gerçek BSSID/association kontrolü ekle, BSS başına throughput/PDR CSV üret.
@@ -25,7 +25,7 @@ Ayrı BSSID ve STA kümeleri doğrulanır; kanal örtüşmesi duruma uygun; per-
 ## 5. Çıktı ve açıklama
 Kaynak kod değişiklikleri, kabul testi, dondurulmuş koşulara ait ham veri, en az bir proje grafiği, analizin yeniden üretme komutu, bilimsel yorum ve `AI_USAGE.md` private repo'ya konur.
 
-**Dikkat:** Resmî wifi-simple-interference örneği hazır iki-BSS projesi değildir; iskelet gelmeden öğrenciden çözümü bekleme.
+**Dikkat:** Minimum başlangıç yalnız `same` modunu çalıştırır. Öğrenci `separate` ve gerçek BSS karşılaştırmasını kendisi geliştirmelidir. Resmî `wifi-simple-interference` örneği de kendi başına tamamlanmış P12 projesi değildir.
 
 **Takvim:** 7. hafta teknik öngörü ve başlangıç demo; 8–11. hafta geliştirme ve test; 13. hafta final repo ve rapor.
 
