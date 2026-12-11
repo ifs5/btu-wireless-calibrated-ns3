@@ -13,7 +13,7 @@
 
 **Yeterli sayılmaz:** yalnız parametreleri değiştirmek, 20–80 simülasyonu çalıştırmak, hazır sonucu kopyalamak. **Zorunlu öğrenci kanıtı:** (1) anlamlı C++/Python değişikliği, (2) bir olumlu ve bir sınır/olumsuz durumu kapsayan test, (3) veriden üretilmiş proje grafiği ve teknik yorum. Satır sayısı ölçüt değildir.
 
-**Güncel durum (11 Aralık 2026):** `class_calibration_v2` GitHub'da. Ortak starter kullanan 12 projede öğrencinin kendi ns-3.48 ortamında [P0/P1 pilotu PASS](STUDENT_PILOT_GATE.md) olması tam koşuya geçiş için yeterlidir; merkezî eğitmen onayı beklenmez. P03/P12/P14/P15 özel starter'lar henüz tamamlanmadı; bu dört proje istisnadır.
+**Güncel durum (11 Aralık 2026):** `class_calibration_v2` GitHub'da. Ortak starter kullanan 12 projede öğrencinin kendi ns-3.48 ortamında [P0/P1 pilotu PASS](STUDENT_PILOT_GATE.md) olması tam koşuya geçiş için yeterlidir; merkezî eğitmen onayı beklenmez. P12 için [iki-BSS aynı-kanal minimum kodu](P12_STARTER_GUIDE.md) yayımlandı; **ayrı kanal modunun ve BSS bazlı metriklerin tamamlanması öğrencinin işidir**. P12 gerçek ns-3.48 derleme/smoke kabulü ayrıca denetlenmektedir. P03/P14/P15 özel starter hazırlıkları ise hâlâ açıktır.
 
 ## Projeler
 
