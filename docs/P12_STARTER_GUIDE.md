@@ -74,7 +74,11 @@ Bu otomasyon **yalnız CSV kimlik/parametre, temel metrik aralığı, bütünlü
 
 **Önemli kaynak güvenliği:** C++ dosyası ns-3 `scratch/p12-student.cc` içine yalnız içerik eşleşiyorsa kopyalanır. Farklı dosya varsa sessizce ezilmez. Öğrenci özel kaynak değişikliği yapınca kendi `scratch` kopyasını bilinçli güncelleyip pilotu yeniden çalıştırır. Ham CSV üzerine yazma yalnız açık `--overwrite` ile mümkündür.
 
-## 5. Eğitmen ile öğrenci sorumluluğu
+## 5. Öğrenci teslim kabul listesi
+
+Her iki P12 grubunun aynı ölçütlerle değerlendirilmesi için [P12 kabul kontrol listesi](P12_ACCEPTANCE_CHECKLIST.md) kullanılacaktır. Liste kaynak kodu değil, doğrulama ve teslim gereksinimlerini içerir.
+
+## 6. Eğitmen ile öğrenci sorumluluğu
 
 | Görev | Sorumlu |
 |---|---|
