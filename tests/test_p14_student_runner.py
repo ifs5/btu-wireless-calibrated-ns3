@@ -89,7 +89,24 @@ class P14StudentRunnerTests(unittest.TestCase):
         jobs,rows=self.fixture()
         rows[-1]["voice_load_mbps_per_sta"]="3"
         self.write(rows)
-        with self.assertRaisesRegex(mod.P14RunError,"Sabit"):
+        with self.assertRaisesRegex(mod.P14RunError,"voice load"):
+            mod.verify_csv(self.file,jobs)
+
+    def test_light_be_baseline_load_changed_fails(self):
+        jobs,rows=self.fixture()
+        for r in rows:
+            if r["traffic_mix"]=="lightBE":
+                r["be_load_mbps_per_sta"]="5"
+        self.write(rows)
+        with self.assertRaisesRegex(mod.P14RunError,"lightBE offered load"):
+            mod.verify_csv(self.file,jobs)
+
+    def test_all_voice_loads_wrong_fails(self):
+        jobs,rows=self.fixture()
+        for r in rows:
+            r["voice_load_mbps_per_sta"]="3"
+        self.write(rows)
+        with self.assertRaisesRegex(mod.P14RunError,"voice load"):
             mod.verify_csv(self.file,jobs)
 
     def test_class_throughput_sum_fails(self):
