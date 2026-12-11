@@ -22,7 +22,7 @@ En az **P0 textbook propagation** (`n=2`) ile **P1 class-calibrated propagation*
 
 ## Starter
 
-Resmî ns-3.48 `examples/wireless/wifi-simple-interference.cc` ve güncel Wi-Fi channel configuration yaklaşımından başlayın. P0/P1 calibration ve ortak result schema korunmalıdır. Ayrıntı: `../../docs/ADVANCED_STARTERS.md`.
+Eğitmenin iki AP / iki STA kümesi / **aynı-kanal UDP + P0/P1** minimum C++ kaynağı hazırdır: [`ns3/p12-two-bss-starter.cc`](../../ns3/p12-two-bss-starter.cc). **Ayrı kanal modu ve BSS başına analiz bilerek hazır değildir**; öğrenci geliştirecek. Kaynak kod, pilot komutları, özel 20-koşu sürücüsü ve iş bölümü: [P12 başlangıç kılavuzu](../../docs/P12_STARTER_GUIDE.md). Ortak tek-AP runner ile çalıştırmayın.
 
 ## Optional +0…5 extension
 

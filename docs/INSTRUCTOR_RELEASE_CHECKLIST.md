@@ -22,7 +22,9 @@
 ## 3. Özel starter gerektiren projeler — **ayrı teknik risk**
 
 - [ ] P03 hidden terminal ve RTS/CTS asgari başlangıcı.
-- [ ] P12 gerçek iki-BSS topolojisi.
+- [x] P12 iki-BSS **aynı-kanal minimum C++ kaynak kodu** ve öğrenci başlatma yönergesi yayımlandı. [P12 kılavuzu](P12_STARTER_GUIDE.md).
+- [ ] P12 kaynak dosyası **gerçek ns-3.48 üzerinde derlenip iki P0/P1 UDP smoke PASS** sonucu alındı (ayrı CI kapısı).
+- [ ] P12 öğrenci `same/separate` kanal doğruluğu, association ve BSS metrik testleri (öğrenci sorumluluğu).
 - [ ] P14 QoS/EDCA sınıf bazlı başlangıç.
 - [ ] P15 HE downlink/OFDMA başlangıcı ve gerçek MU kanıtı.
 

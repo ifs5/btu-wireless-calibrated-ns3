@@ -90,7 +90,7 @@ Eğitmen, **projelerin hazır çözümünü** değil, doğru çalıştığı do�
 
 **[16 projenin ayrı öğrenci görevleri ve kabul ölçütleri](docs/STUDENT_WORK_CONTRACTS.md)** · **[Eğitmenin minimum starter / doğrulama kapıları](docs/INSTRUCTOR_FEASIBILITY_GATES.md)**
 
-P03/P12/P14/P15'te özel starter ve common ns-3.48 çalışma doğrulaması **henüz tamamlanmadı**; bu aşamada öğrenci çözümleri repoya eklenmedi.
+**P12 için iki-BSS aynı-kanal minimum C++ başlangıcı yayımlandı**, ancak `separate` kanal modu ve BSS bazlı analiz öğrenci görevidir. [P12 yönergesi](docs/P12_STARTER_GUIDE.md). P03/P14/P15 özel starter'ları henüz tamamlanmadı. P12 minimum kaynağın gerçek ns-3.48 derleme ve smoke sonucu ayrıca doğrulanacaktır.
 
 ## Starter kapsamı
 
