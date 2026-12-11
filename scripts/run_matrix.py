@@ -302,7 +302,7 @@ def main(argv=None) -> int:
         return 0
 
     if args.calibration is None:
-        raise PreflightError("Gerçek koşuda --calibration ile class_calibration_v1.json açıkça belirtilmeli")
+        raise PreflightError("Gerçek koşuda --calibration calibration/outputs/class_calibration_v2.json açıkça belirtilmeli")
     validate_approved_calibration(cal, cal_path, lock)
     if not ns3.is_dir() or not (ns3 / "ns3").is_file() or not (ns3 / "scratch").is_dir():
         raise PreflightError(f"ns-3 kökünde ./ns3 ve scratch/ bulunamadı: {ns3}")
