@@ -61,6 +61,54 @@ def validate_approved_calibration(cal: dict, file: Path, lock_file: Path) -> Non
     expected_sha = lock.get("sha256")
     if not isinstance(expected_sha, str) or not re.fullmatch(r"[a-f0-9]{64}", expected_sha):
         raise PreflightError("Onay kilidinde geçerli küçük harfli SHA-256 bulunamadı")
+
+    # 2026-27 classroom v2: five submitted student groups (including the
+    # misleadingly named Template.csv). Three percentage-proxy + two dBm
+    # sources, mixed bands. The model is approved for teaching ONLY.
+    if lock.get("status") == "approved_for_coursework_v2":
+        if sha256_file(file) != expected_sha:
+            raise PreflightError("v2 kalibrasyon SHA-256 eşleşmiyor")
+        if (lock.get("calibration_id") != "class_calibration_v2"
+            or lock.get("transfer_policy_id") != "transfer_24_to_5ghz_v2"
+            or lock.get("usage_scope") != "only_instructor_approved_coursework_five_group_mixed_band_same_n"):
+            raise PreflightError("v2 ders onay kaydı kimlik/kapsam hatası")
+        if (cal.get("calibration_id") != "class_calibration_v2"
+            or cal.get("schema_version") != "coursework-2.0"
+            or cal.get("status") != "APPROVED_FOR_TEACHING_ONLY"
+            or cal.get("data_origin") != "five_group_mixed_band_proxy_and_direct_dbm"
+            or cal.get("band_ghz") != "mixed"
+            or cal.get("unit_count") != 5
+            or cal.get("sample_count_total") != 125
+            or cal.get("percent_group_count") != 3
+            or cal.get("direct_dbm_group_count") != 2
+            or cal.get("source_group_ids") != ["G01","G02","G03","G04","G05"]):
+            raise PreflightError("v2 kalibrasyon beş grup / 125 kayıt olarak tanımlı değil")
+        if not math.isclose(float(cal.get("reference_loss_db", -1)), friis(2.4), abs_tol=1e-5):
+            raise PreflightError("v2 compatibility referans kaybı 2,4 GHz 1m Friis olmalı")
+        n0, q1, med, q3 = [float(cal[k]) for k in ("n_textbook","n_q1","n_median","n_q3")]
+        if not all(math.isfinite(x) and x>0 for x in (n0,q1,med,q3)):
+            raise PreflightError("v2 exponent değerleri pozitif ve sonlu olmalı")
+        if not math.isclose(n0,2.0,abs_tol=1e-9) or not q1 <= med <= q3:
+            raise PreflightError("v2 P0/P1/P2/P3 değerleri tutarsız")
+        transfer_path = file.parent / "transfer_24_to_5ghz_v2.json"
+        if not transfer_path.is_file() or sha256_file(transfer_path) != lock.get("transfer_sha256"):
+            raise PreflightError("v2 aktarım belgesi veya SHA-256 kilidi geçersiz")
+        transfer = read_json(transfer_path)
+        if (transfer.get("schema_version") != "coursework-2.0"
+            or transfer.get("source_calibration_id") != "class_calibration_v2"
+            or transfer.get("status") != "APPROVED_FOR_TEACHING_ONLY"
+            or transfer.get("policy") != "pooled_n_same_across_bands_with_per_band_friis"
+            or not math.isclose(float(transfer.get("target_band_ghz",-1)),5.0,abs_tol=1e-9)
+            or not math.isclose(float(transfer.get("reference_loss_2p4_db",-1)),friis(2.4),abs_tol=1e-5)
+            or not math.isclose(float(transfer.get("reference_loss_target_db",-1)),friis(5.0),abs_tol=1e-5)
+            or not math.isclose(float(transfer.get("reference_loss_delta_db",-1)),friis(5.0)-friis(2.4),abs_tol=1e-5)):
+            raise PreflightError("v2 bant aktarım varsayımları tutarsız")
+        for k1,k2 in (("n_textbook","n_5_p0"),("n_median","n_5_p1"),("n_q1","n_5_p2_group_q1"),("n_q3","n_5_p3_group_q3")):
+            if not math.isclose(float(cal[k1]), float(transfer[k2]), abs_tol=1e-8):
+                raise PreflightError(f"v2 aktarılan n değerleri uyuşmuyor: {k1}")
+        print("DERS v2: 5 grup (3% proxy, 2 dBm), karma bant; 5 GHz aynı-n aktarımı. P1 medyan, P2/P3 gerçek grup Q1/Q3.")
+        return
+
     # Explicitly approved classroom model: one real 2.4 GHz source + 5 GHz
     # same-n scenario transfer. This is NOT a 5 GHz measurement validation.
     if lock.get("status") == "approved_for_coursework":
@@ -177,7 +225,7 @@ def plan_runs(matrix: dict, cal: dict, output: Path) -> list[tuple[tuple[str, st
         merged = dict(matrix.get("base_args", {}))
         merged.update(case["args"])
         merged = {k: resolve(v, cal) for k, v in merged.items()}
-        if cal.get("data_origin") == "single_source_24ghz_direct_dbm":
+        if cal.get("data_origin") in ("single_source_24ghz_direct_dbm", "five_group_mixed_band_proxy_and_direct_dbm"):
             band = float(merged.get("bandGHz", 5))
             if band not in (2.4, 5.0):
                 raise PreflightError("Ders aktarım profili yalnız 2,4 ve 5 GHz içindir")
@@ -238,7 +286,10 @@ def main(argv=None) -> int:
     output = (args.output or repo / "results" / f"{project}_raw.csv").resolve()
     cal_path = (args.calibration or repo / "calibration/outputs/calibrated-channel.json").resolve()
     cal = read_json(cal_path)
-    lock = (args.approval_lock or repo / APPROVAL_FILE).resolve()
+    selected_lock = (repo / "calibration/APPROVED_CORE_CALIBRATION_v2.json"
+                     if cal.get("calibration_id") == "class_calibration_v2"
+                     else repo / APPROVAL_FILE)
+    lock = (args.approval_lock or selected_lock).resolve()
 
     # Planı ve placeholder'ları herhangi bir mutasyondan önce doğrula.
     plan = plan_runs(matrix, cal, output)
