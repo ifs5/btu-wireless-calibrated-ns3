@@ -39,7 +39,7 @@ Pilot **PASS**, QoS-capable AP/STA'ların bulunduğunu ve UDP'nin iletilebildiğ
 | P1 | n = 0.489060 |
 | Friis(1 m, 5 GHz) | 46.427183 dB |
 
-Bu P1, **beş öğrencilik saha kaynak grubunun karma bant/pseudo-dBm ortak medyanından** elde edilen **ders parametresidir**. 5 GHz saha ölçümü veya anten performans doğrulaması olarak sunulmaz. Model ve sınırlılıklar: [kalibrasyon v2](CLASSROOM_CALIBRATION_V2.md).
+Bu P1, **beş laboratuvar grubunun karma bant ve yüzde→yaklaşık dBm verilerinden elde edilen ortak medyandan** elde edilen **ders parametresidir**. 5 GHz saha ölçümü veya anten performans doğrulaması olarak sunulmaz. Model ve sınırlılıklar: [kalibrasyon v2](CLASSROOM_CALIBRATION_V2.md).
 
 ## 3. Öğrencilerin yazması gereken gerçek programlama
 
