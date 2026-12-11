@@ -1,5 +1,7 @@
 # Ortak Ders Kalibrasyonu — 11 Aralık 2026 (v1)
 
+> **ARŞİVLENMİŞ SÜRÜM:** Bu v1 dosyası artık kullanılmaz. Kullanıcının teyidiyle beş dosyanın beş ayrı grubu temsil ettiği belirlendi. Güncel P1/P2/P3 ve kaynaklar için [CLASSROOM_CALIBRATION_V2.md](CLASSROOM_CALIBRATION_V2.md) kullanın.
+
 **Kapsam:** Yalnız 2026–2027 Kablosuz Ağlar dönem projelerinin öğretim amaçlı P0/P1/P2/P3 simülasyonları. **Bilimsel makale, saha doğrulaması veya 5 GHz ölçüm kalibrasyonu iddiası yoktur.** Önceki dört-bağımsız-grup/5 GHz şartı bu ders sürümü için **yerini bu özel onaylı profile bırakmıştır**; diğer (gerçek ölçüme dayalı) kalibrasyonların güvenlik kuralları korunur.
 
 ## Öğrencilerin kullanacağı değerler

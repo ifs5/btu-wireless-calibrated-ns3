@@ -1,6 +1,6 @@
 # Güvenli ns-3 deney çalıştırıcısı — kullanım ve onay süreci
 
-> **11 Aralık 2026 — Güncel ders kararı:** Makale hedefi bulunmuyor; yeni saha ölçümü zorunlu değil. Ortak değerler **P0=2, P1=2.318706, P2=2.181795, P3=2.632628**. P1 tek 2,4 GHz dBm kaynağından geldiği için gerçek sınıf medyanı değil; P2/P3 tek-kaynak duyarlılık seviyeleridir. 5 GHz için aynı-n aktarım varsayımı ve frekansa özgü 1m Friis uygulanır. [Güncel kalibrasyon yönergesi](CLASSROOM_CALIBRATION_V1.md). **Aşağıdaki eski 5 GHz / dört laboratuvar grubu kalibrasyon anlatımı tarihsel plandır; bu ders sürümünde uygulanmaz.**
+> **11 Aralık 2026 — GÜNCEL v2 KARARI:** Beş ayrı grubun (125 kayıt; üç yüzde→yaklaşık dBm, iki doğrudan dBm) tahminleri eşit ağırlıkla kullanıldı: **P0=2.000000, P1=0.489060 (grup medyanı), P2=0.321420 (grup Q1), P3=1.650886 (grup Q3)**. 2,4/5 GHz için aynı n varsayımı ve frekansa özel 1m Friis kaybı uygulanır. **v1 tek-grup değerleri geçersizdir**. [Ayrıntılı güncel politika](CLASSROOM_CALIBRATION_V2.md). Aşağıdaki eski 5 GHz ve dört grup koşulları tarihsel tasarımdır; güncel ders sürümü için uygulanmaz.
 
 Bu belge **eğitmen tarafından sağlanan otomasyonun** nasıl kullanılacağını açıklar. Öğrencinin kendisine ait kod geliştirme, kabul testleri, analiz ve yorum yapma sorumluluğunu ortadan kaldırmaz.
 
@@ -23,10 +23,10 @@ Bu işlem yalnızca 50 simülasyon komutunu **listeler**. ns-3'ü derlemez/çal�
 
 Eğitmen şu iki dosyayı yalnızca audit sonrasında yayımlar:
 
-1. `calibration/outputs/class_calibration_v1.json` — gerçek ölçümden hesaplanan sınıf n değerleri.
-2. `calibration/APPROVED_CORE_CALIBRATION.json` — gerçek JSON dosyasının kilitlenmiş SHA-256 özeti.
+1. `calibration/outputs/class_calibration_v2.json` — gerçek ölçümden hesaplanan sınıf n değerleri.
+2. `calibration/APPROVED_CORE_CALIBRATION_v2.json` — gerçek JSON dosyasının kilitlenmiş SHA-256 özeti.
 
-**GÜNCELLEME 11.12.2026:** Ders sürümü iki onaylı dosyayla yayımlandı; yukarıdaki tarihsel ifade artık geçerli değildir. Dosya anlamları ve kısıtlar için [CLASSROOM_CALIBRATION_V1.md](CLASSROOM_CALIBRATION_V1.md).
+**GÜNCELLEME 11.12.2026 (v2):** Beş gruptan hesaplanan güncel sınıf dosyaları yayımlandı. Yukarıdaki yalnız 5 GHz gerçek ölçüm varsayımı tarihsel kalmıştır; [CLASSROOM_CALIBRATION_V2.md](CLASSROOM_CALIBRATION_V2.md) açıklaması önceliklidir.
 
 Gerçek sınıf JSON'unda eski alanlara ek olarak şu bilgiler bulunur:
 
@@ -91,4 +91,4 @@ Yeni bir tam koşuyla mevcut final sonuç dosyasını değiştirmek **bilinçli 
 python3 -m unittest discover -s tests -v
 ```
 
-**12 güvenlik testi**, simülasyonu taklit eden küçük bir `fake ns3` uygulamasıyla yerelde geçmiştir. Gerçek ns-3.48 C++ compile/P01 uçtan uca smoke-test **ayrı ve henüz geçilmemiş** kontrol kapısıdır. Bu nedenle öğrenci release'i ilan edilmemiştir.
+**Güvenlik ve v2 onay testleri**, simülasyonu taklit eden küçük bir `fake ns3` uygulamasıyla yerelde geçmiştir. Gerçek ns-3.48 C++ compile/P01 uçtan uca smoke-test **ayrı ve henüz geçilmemiş** kontrol kapısıdır. Bu nedenle öğrenci release'i ilan edilmemiştir.

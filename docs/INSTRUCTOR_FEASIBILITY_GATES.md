@@ -1,5 +1,7 @@
 # Eğitmen — Minimum Starter ve Kabul Kapıları
 
+> **11 Aralık 2026 — GÜNCEL v2 KARARI:** Beş ayrı grubun (125 kayıt; üç yüzde→yaklaşık dBm, iki doğrudan dBm) tahminleri eşit ağırlıkla kullanıldı: **P0=2.000000, P1=0.489060 (grup medyanı), P2=0.321420 (grup Q1), P3=1.650886 (grup Q3)**. 2,4/5 GHz için aynı n varsayımı ve frekansa özel 1m Friis kaybı uygulanır. **v1 tek-grup değerleri geçersizdir**. [Ayrıntılı güncel politika](CLASSROOM_CALIBRATION_V2.md). Aşağıdaki eski 5 GHz ve dört grup koşulları tarihsel tasarımdır; güncel ders sürümü için uygulanmaz.
+
 Bu sayfa **öğrenci çözümü içermez**; yalnız eğitmenin hazır etmesi ve doğrulaması gereken asgari başlangıç koşullarını tanımlar.
 
 ## K0 · Güvenilir ortak altyapı
