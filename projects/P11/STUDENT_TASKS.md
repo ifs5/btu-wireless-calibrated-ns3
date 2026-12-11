@@ -10,7 +10,7 @@ Propagation kötüleştikçe adaptive rate selection, fixed MCS seçeneklerine g
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 Ideal manager ve sabit HeMcs0/4/8 senaryoları matris içinde var; control-mode uyumluluğu henüz doğrulanmadı.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 Geçerli data/control mode ayrımını ns-3.48'e uygun kur; gerçek data TX MCS/mode dağılımını PHY trace ile kaydet; fixed–ideal analizi geliştir.

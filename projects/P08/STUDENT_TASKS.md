@@ -10,7 +10,7 @@ Sabit client layout için calibrated propagation altında hangi AP placement thr
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 20×12 m sanal oda, STA grid ve AP center/edge/corner konumları zaten tanımlı; AP taşınmıyor.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 STA ID–(x,y)–throughput/PDR kayıt kodu ile üç yerleşimin mekânsal performans haritalarını geliştir.

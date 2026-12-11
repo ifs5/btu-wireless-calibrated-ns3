@@ -10,7 +10,7 @@ Channel width 20 MHz’den 40/80 MHz’e çıkarıldığında ne zaman throughpu
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 20/40/80 MHz channel width senaryoları hazır.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 Mbps/MHz normalize edilmiş verimlilik analizi yaz; genişlik/PHY uygulama ayarını çıktıdan doğrula; P0/P1 grafikleri üret.

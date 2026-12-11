@@ -10,7 +10,7 @@ Aynı topology ve traffic altında client density arttıkça 802.11ac ve 802.11a
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 802.11ac/ax, 10/30 STA ve P0/P1 karşılaştırmalı ortak başlangıç hazır.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 Uygulanan PHY/MAC ayarlarını raporlayan konfigürasyon audit aracı ve kontrollü standard/density kıyas analizi geliştir.
