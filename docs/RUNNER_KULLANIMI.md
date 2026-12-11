@@ -1,5 +1,7 @@
 # Güvenli ns-3 deney çalıştırıcısı — kullanım ve onay süreci
 
+> **11 Aralık 2026 — Güncel ders kararı:** Makale hedefi bulunmuyor; yeni saha ölçümü zorunlu değil. Ortak değerler **P0=2, P1=2.318706, P2=2.181795, P3=2.632628**. P1 tek 2,4 GHz dBm kaynağından geldiği için gerçek sınıf medyanı değil; P2/P3 tek-kaynak duyarlılık seviyeleridir. 5 GHz için aynı-n aktarım varsayımı ve frekansa özgü 1m Friis uygulanır. [Güncel kalibrasyon yönergesi](CLASSROOM_CALIBRATION_V1.md). **Aşağıdaki eski 5 GHz / dört laboratuvar grubu kalibrasyon anlatımı tarihsel plandır; bu ders sürümünde uygulanmaz.**
+
 Bu belge **eğitmen tarafından sağlanan otomasyonun** nasıl kullanılacağını açıklar. Öğrencinin kendisine ait kod geliştirme, kabul testleri, analiz ve yorum yapma sorumluluğunu ortadan kaldırmaz.
 
 ## A. Şu anda güvenle yapılabilecek işlem: dry-run
@@ -24,7 +26,7 @@ Eğitmen şu iki dosyayı yalnızca audit sonrasında yayımlar:
 1. `calibration/outputs/class_calibration_v1.json` — gerçek ölçümden hesaplanan sınıf n değerleri.
 2. `calibration/APPROVED_CORE_CALIBRATION.json` — gerçek JSON dosyasının kilitlenmiş SHA-256 özeti.
 
-**Şu anda repoda ikisi de yoktur. Bu kasıtlıdır; demo dosya ile gerçek deney yapılmasını önler.**
+**GÜNCELLEME 11.12.2026:** Ders sürümü iki onaylı dosyayla yayımlandı; yukarıdaki tarihsel ifade artık geçerli değildir. Dosya anlamları ve kısıtlar için [CLASSROOM_CALIBRATION_V1.md](CLASSROOM_CALIBRATION_V1.md).
 
 Gerçek sınıf JSON'unda eski alanlara ek olarak şu bilgiler bulunur:
 
