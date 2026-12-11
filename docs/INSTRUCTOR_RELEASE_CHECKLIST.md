@@ -25,7 +25,9 @@
 - [x] P12 iki-BSS **aynı-kanal minimum C++ kaynak kodu** ve öğrenci başlatma yönergesi yayımlandı. [P12 kılavuzu](P12_STARTER_GUIDE.md).
 - [x] P12 minimum C++ kaynağı **gerçek ns-3.48 üzerinde build ve iki P0/P1 UDP smoke PASS**; same-P0 **20.457498 Mbps**, same-P1 **20.458480 Mbps**. Separate modunun öğrenci TODO nedeniyle reddi doğrulandı. [CI kaydı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850).
 - [ ] P12 öğrenci `same/separate` kanal doğruluğu, association ve BSS metrik testleri (öğrenci sorumluluğu).
-- [ ] P14 QoS/EDCA sınıf bazlı başlangıç.
+- [x] P14 **QoS AP/STA + iki mantıksal UDP sınıfı + lightBE P0/P1 minimum C++ kaynağı**, pilot araçları ve öğrenci yönergesi yayımlandı. [P14 kılavuzu](P14_STARTER_GUIDE.md).
+- [ ] P14 minimum kaynağın **gerçek ns-3.48 C++ derlemesi ve P0/P1 UDP smoke** bağımsız PASS.
+- [ ] P14 öğrencinin ToS→AC, heavyBE ve sınıf bazlı metrikleriyle dört senaryolu pilot / 20 koşu (öğrenci görevi).
 - [ ] P15 HE downlink/OFDMA başlangıcı ve gerçek MU kanıtı.
 
 Bu dört proje için ortak `run_matrix.py` ve `student_pilot.py` geçerli değildir. Tam deney izni, asgari proje mekanizması üzerinde ayrıca doğrulama gerektirir; öğrenci mevcut hazırlık ve analiz işlerine devam edebilir.

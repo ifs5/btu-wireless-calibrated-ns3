@@ -35,7 +35,7 @@ Birincil resmî başlangıç noktası:
 - `examples/wireless/wifi-multi-tos.cc`
 - `OnOffApplication` IPv4 `Tos` alanını destekler; trafik Wi-Fi QoS access category'lerine eşlenebilir.
 
-Eğitmen starter'ı bir delay-sensitive flow class ve bir best-effort class'ı hazır kurmalıdır. Öğrenci tüm EDCA implementasyonunu yeniden yazmak yerine BE load'u değiştirir.
+**11 Aralık 2026 güncellemesi:** Eğitmen [p14-qos-starter.cc](../ns3/p14-qos-starter.cc) ile QoS destekli Wi-Fi 6 AP/STA ve iki **mantıksal** UDP akış sınıfı + lightBE P0/P1 temelini yayımladı. [İki-koşuluk pilot](../scripts/p14_starter_pilot.py) ve [öğrenci dört/yirmi koşuluk sürücüsü](../scripts/run_p14_matrix.py) ayrıdır. Öğrenciler [P14 kılavuzundaki](P14_STARTER_GUIDE.md) ToS→AC, heavyBE ve sınıf bazlı ölçüm görevlerini yapmalıdır. **Minimum starter voice önceliği veya EDCA queue kanıtı içermez.** Eğitmen gerçek ns-3.48 smoke-test PASS almadan resmî çalışan başlangıç ilan edilmez.
 
 ## P15 — OFDMA
 

@@ -8,12 +8,14 @@ Best-effort traffic aynı calibrated WLAN için rekabet ederken EDCA delay-sensi
 **Birincil değişken:** `traffic mix / access category` — seçilecek seviyeler zaten [matrix.json](matrix.json) içinde verilmiştir. Bunları değiştirmenize gerek yok.
 
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
-Eğitmen QoS-capable AP–STA ve en az iki temel UDP akışı bulunan P0/P1 çalışan iskelet sağlamalı; henüz yok.
+Eğitmen QoS-capable 802.11ax AP–STA, iki **mantıksal UDP trafik ailesi**, `lightBE` ve P0/P1 içeren [minimum C++ iskeletini](../../ns3/p14-qos-starter.cc) yayımladı. [P14 başlangıç ve çalıştırma kılavuzu](../../docs/P14_STARTER_GUIDE.md).
 
-**Önemli:** Özel starter bu aşamada henüz hazırlanmadı/derlenmedi; eğitmen dağıtılabilir asgari iskeleti doğrulamadan tam uygulamaya başlanmaz.
+**Önemli:** Minimum kaynakta her iki trafik ailesi de varsayılan ToS ile çalışır; gerçek EDCA AC eşlemesi **henüz uygulanmış değildir**. `heavyBE` modu, MAC kuyruğu/AC kanıtı ve sınıf bazlı metrikler öğrenci görevidir. Eğitmen minimum C++ derleme/smoke kapısı ayrıca doğrulanıyor; kaynak yayımlanması başarı kanıtı değildir.
 
 ## 3. Öğrencinin geliştireceği işlev
 ToS/user priority→EDCA AC eşlemesini kodla; light/heavy BE offered load kontrolü ekle; trafik sınıfı bazlı gecikme/PDR/goodput ölç.
+
+[P14 kabul kontrol listesi](../../docs/P14_ACCEPTANCE_CHECKLIST.md) Grup 7 için geçerlidir.
 
 Bu işlev için **kaynak kodu** ve kullanılan derleme/çalıştırma komutu saklanmalıdır; yalnız hazır script/matrix koşturmak tamamlanmış proje değildir.
 
