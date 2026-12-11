@@ -1,0 +1,56 @@
+name: P14 ns-3.48 QoS minimum starter - real compile and smoke
+
+on:
+  push:
+    paths:
+      - 'ns3/p14-qos-starter.cc'
+      - 'scripts/p14_starter_pilot.py'
+      - '.github/workflows/p14-ns3-smoke.yml'
+  workflow_dispatch:
+
+jobs:
+  p14-real-ns3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official ns-3.48 release
+        run: |
+          curl -fL --retry 3 -o ns-3.48.tar.bz2 https://www.nsnam.org/release/ns-3.48.tar.bz2
+          tar xjf ns-3.48.tar.bz2
+      - name: Configure required ns-3.48 modules
+        run: |
+          cd ns-3.48
+          ./ns3 configure --disable-examples --disable-tests --enable-modules=core,network,mobility,wifi,internet,applications,flow-monitor
+      - name: Build P14 instructor minimum
+        run: |
+          cp ns3/p14-qos-starter.cc ns-3.48/scratch/
+          cd ns-3.48
+          ./ns3 build scratch/p14-qos-starter
+      - name: P14 real P0/P1 lightBE UDP smoke
+        run: |
+          cd ns-3.48
+          ./ns3 run "scratch/p14-qos-starter --trafficMix=lightBE --scenarioId=lightBE-P0 --modelLabel=P0-textbook --pathLossExponent=2 --referenceLossDb=46.427183 --outputCsv=p14-ci-smoke.csv" --no-build
+          ./ns3 run "scratch/p14-qos-starter --trafficMix=lightBE --scenarioId=lightBE-P1 --modelLabel=P1-calibrated --pathLossExponent=0.489060 --referenceLossDb=46.427183 --outputCsv=p14-ci-smoke.csv" --no-build
+          python3 ../scripts/validate_results.py p14-ci-smoke.csv
+          python3 - <<'PY'
+          import csv
+          with open("p14-ci-smoke.csv", newline="") as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==2, f"Expected 2 rows, got {len(rows)}"
+          assert [r["scenario_id"] for r in rows]==["lightBE-P0","lightBE-P1"]
+          assert all(r["traffic_mix"]=="lightBE" and r["qos_supported"]=="1" for r in rows)
+          assert all(r["logical_voice_stas"]=="5" and r["logical_be_stas"]=="5" for r in rows)
+          assert [round(float(r["path_loss_exponent"]),6) for r in rows]==[2.0,0.489060]
+          assert all(float(r["aggregate_throughput_mbps"])>0 for r in rows), rows
+          print("P14_REAL_NS3_SMOKE_PASS", [(r["scenario_id"],r["aggregate_throughput_mbps"],r["pdr_pct"]) for r in rows])
+          PY
+      - name: Verify heavyBE is student-owned and fails closed
+        run: |
+          cd ns-3.48
+          if ./ns3 run "scratch/p14-qos-starter --trafficMix=heavyBE --scenarioId=heavyBE-P0" --no-build > p14-student-todo.log 2>&1; then
+            echo "ERROR: instructor starter must not implement student's heavyBE mode"
+            exit 1
+          fi
+          grep -q "student task" p14-student-todo.log
+          echo "EXPECTED_P14_STUDENT_TODO_FAIL_CLOSED"
