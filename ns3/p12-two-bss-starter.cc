@@ -184,7 +184,9 @@ main(int argc, char* argv[])
     wifi.SetRemoteStationManager("ns3::IdealWifiManager");
 
     WifiMacHelper mac;
-    // Two nearby APs must not emit perfectly synchronized beacons. Random\n    // beacon jitter avoids an artificial repeated beacon collision in P1.\n    Ssid ssidA("P12-BSS-A");
+    // Two nearby APs must not emit perfectly synchronized beacons.
+    // Beacon jitter avoids deterministic collisions, particularly for P1.
+    Ssid ssidA("P12-BSS-A");
     mac.SetType("ns3::StaWifiMac",
                 "Ssid", SsidValue(ssidA),
                 "ActiveProbing", BooleanValue(false));
