@@ -232,6 +232,80 @@ class MatrixSafetyTests(unittest.TestCase):
         self.assertIn('Friis',r.stderr)
         self.assertFalse((self.ns3/'calls.txt').exists())
 
+    def _set_coursework_v2(self):
+        cal = {
+            "schema_version":"coursework-2.0","calibration_id":"class_calibration_v2",
+            "status":"APPROVED_FOR_TEACHING_ONLY",
+            "data_origin":"five_group_mixed_band_proxy_and_direct_dbm",
+            "band_ghz":"mixed","unit_count":5,"sample_count_total":125,
+            "percent_group_count":3,"direct_dbm_group_count":2,
+            "source_group_ids":["G01","G02","G03","G04","G05"],
+            "reference_loss_db":40.052008,"n_textbook":2,
+            "n_median":0.48906,"n_q1":0.32142,"n_q3":1.650886
+        }
+        path = self.approved.parent/"class_calibration_v2.json"
+        path.write_text(json.dumps(cal),encoding="utf-8")
+        transfer = {
+            "schema_version":"coursework-2.0","source_calibration_id":"class_calibration_v2",
+            "status":"APPROVED_FOR_TEACHING_ONLY",
+            "policy":"pooled_n_same_across_bands_with_per_band_friis",
+            "target_band_ghz":5,"reference_loss_2p4_db":40.052008,
+            "reference_loss_target_db":46.427183,"reference_loss_delta_db":6.375175,
+            "n_5_p0":2,"n_5_p1":0.48906,"n_5_p2_group_q1":0.32142,
+            "n_5_p3_group_q3":1.650886
+        }
+        transf_path=self.approved.parent/"transfer_24_to_5ghz_v2.json"
+        transf_path.write_text(json.dumps(transfer),encoding="utf-8")
+        v2lock = {
+            "schema_version":"coursework-2.0","status":"approved_for_coursework_v2",
+            "calibration_id":"class_calibration_v2",
+            "sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
+            "transfer_policy_id":"transfer_24_to_5ghz_v2",
+            "transfer_sha256":hashlib.sha256(transf_path.read_bytes()).hexdigest(),
+            "usage_scope":"only_instructor_approved_coursework_five_group_mixed_band_same_n"
+        }
+        v2lock_path=self.repo/"calibration/APPROVED_CORE_CALIBRATION_v2.json"
+        v2lock_path.write_text(json.dumps(v2lock),encoding="utf-8")
+        mat=json.loads(self.matrix.read_text())
+        mat["base_args"]["bandGHz"]=5.0
+        mat["base_args"]["referenceLossDb"]=46.427183
+        self.matrix.write_text(json.dumps(mat))
+        return path,transf_path,v2lock_path
+
+    def test_v2_five_group_coursework_default_lock_success(self):
+        path,_,_=self._set_coursework_v2()
+        r=self.call("--calibration",str(path))
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertTrue(self.output.is_file())
+        self.assertIn("DERS v2",r.stdout)
+        self.assertEqual(json.loads(self.manifest.read_text())["calibration_id"],"class_calibration_v2")
+
+    def test_v2_tampered_source_rejected_before_build(self):
+        path,_,_=self._set_coursework_v2()
+        path.write_text(path.read_text().replace('0.48906','0.9'),encoding="utf-8")
+        r=self.call("--calibration",str(path))
+        self.assertNotEqual(r.returncode,0)
+        self.assertIn("SHA-256",r.stderr)
+        self.assertFalse((self.ns3/"calls.txt").exists())
+
+    def test_v2_tampered_transfer_rejected_before_build(self):
+        path,transf,_=self._set_coursework_v2()
+        transf.write_text(transf.read_text().replace('6.375175','9.375175'),encoding="utf-8")
+        r=self.call("--calibration",str(path))
+        self.assertNotEqual(r.returncode,0)
+        self.assertIn("SHA-256",r.stderr)
+        self.assertFalse((self.ns3/"calls.txt").exists())
+
+    def test_v2_wrong_band_reference_rejected(self):
+        path,_,_=self._set_coursework_v2()
+        mat=json.loads(self.matrix.read_text())
+        mat["base_args"]["referenceLossDb"]=40.052008
+        self.matrix.write_text(json.dumps(mat))
+        r=self.call("--calibration",str(path))
+        self.assertNotEqual(r.returncode,0)
+        self.assertIn("Friis",r.stderr)
+        self.assertFalse((self.ns3/"calls.txt").exists())
+
     def test_specialized_project_refused(self):
         m=json.loads(self.matrix.read_text());m['runner']='specialized'
         self.matrix.write_text(json.dumps(m))
