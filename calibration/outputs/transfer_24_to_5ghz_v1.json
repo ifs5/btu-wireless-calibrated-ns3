@@ -1,0 +1,24 @@
+{
+  "schema_version": "coursework-1.0",
+  "transfer_id": "transfer_24_to_5ghz_v1",
+  "status": "APPROVED_FOR_TEACHING_ONLY",
+  "source_calibration_id": "class_calibration_v1",
+  "source_band_ghz": 2.4,
+  "target_band_ghz": 5.0,
+  "policy": "equal_n_and_band_specific_friis_reference_loss",
+  "assumption": "n_5_ghz := n_2.4_ghz; not a measurement or calibrated frequency mapping",
+  "reference_distance_m": 1.0,
+  "reference_loss_source_db": 40.052008,
+  "reference_loss_target_db": 46.427183,
+  "reference_loss_delta_db": 6.375175,
+  "n_5_p0": 2.0,
+  "n_5_p1": 2.318706,
+  "n_5_p2_sensitivity": 2.181795,
+  "n_5_p3_sensitivity": 2.632628,
+  "known_limitations": [
+    "5GHz reference difference is theoretical Free Space",
+    "fixed n transfer is not field validated",
+    "5 GHz Windows proxy measurement exists separately but is not treated as cross-band independent calibration",
+    "P2/P3 are intra-group jackknife sensitivity, not across-group quartiles"
+  ]
+}
