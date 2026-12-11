@@ -1,5 +1,7 @@
 # P05 — Kalibrasyon Gerçekten Fark Yaratıyor mu?
 
+> **11 Aralık 2026 — Güncel ders kararı:** Makale hedefi bulunmuyor; yeni saha ölçümü zorunlu değil. Ortak değerler **P0=2, P1=2.318706, P2=2.181795, P3=2.632628**. P1 tek 2,4 GHz dBm kaynağından geldiği için gerçek sınıf medyanı değil; P2/P3 tek-kaynak duyarlılık seviyeleridir. 5 GHz için aynı-n aktarım varsayımı ve frekansa özgü 1m Friis uygulanır. [Güncel kalibrasyon yönergesi](../../docs/CLASSROOM_CALIBRATION_V1.md). **Aşağıdaki eski 5 GHz / dört laboratuvar grubu kalibrasyon anlatımı tarihsel plandır; bu ders sürümünde uygulanmaz.**
+
 **Aile:** Propagation / Validation  
 **Zorluk seviyesi:** Intermediate  
 **Core run bütçesi:** yaklaşık 80 run
