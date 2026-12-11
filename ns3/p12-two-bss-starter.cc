@@ -184,13 +184,13 @@ main(int argc, char* argv[])
     wifi.SetRemoteStationManager("ns3::IdealWifiManager");
 
     WifiMacHelper mac;
-    Ssid ssidA("P12-BSS-A");
+    // Two nearby APs must not emit perfectly synchronized beacons. Random\n    // beacon jitter avoids an artificial repeated beacon collision in P1.\n    Ssid ssidA("P12-BSS-A");
     mac.SetType("ns3::StaWifiMac",
                 "Ssid", SsidValue(ssidA),
                 "ActiveProbing", BooleanValue(false));
     NetDeviceContainer staDevicesA = wifi.Install(phy, mac, staA);
     mac.SetType("ns3::ApWifiMac", "Ssid", SsidValue(ssidA),
-                "EnableBeaconJitter", BooleanValue(false));
+                "EnableBeaconJitter", BooleanValue(true));
     NetDeviceContainer apDeviceA = wifi.Install(phy, mac, apA);
 
     Ssid ssidB("P12-BSS-B");
@@ -199,7 +199,7 @@ main(int argc, char* argv[])
                 "ActiveProbing", BooleanValue(false));
     NetDeviceContainer staDevicesB = wifi.Install(phy, mac, staB);
     mac.SetType("ns3::ApWifiMac", "Ssid", SsidValue(ssidB),
-                "EnableBeaconJitter", BooleanValue(false));
+                "EnableBeaconJitter", BooleanValue(true));
     NetDeviceContainer apDeviceB = wifi.Install(phy, mac, apB);
 
     NodeContainer allNodes;
