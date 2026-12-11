@@ -61,6 +61,50 @@ def validate_approved_calibration(cal: dict, file: Path, lock_file: Path) -> Non
     expected_sha = lock.get("sha256")
     if not isinstance(expected_sha, str) or not re.fullmatch(r"[a-f0-9]{64}", expected_sha):
         raise PreflightError("Onay kilidinde geçerli küçük harfli SHA-256 bulunamadı")
+    # Explicitly approved classroom model: one real 2.4 GHz source + 5 GHz
+    # same-n scenario transfer. This is NOT a 5 GHz measurement validation.
+    if lock.get("status") == "approved_for_coursework":
+        if sha256_file(file) != expected_sha:
+            raise PreflightError("Ders kalibrasyonu SHA-256 kilidi eşleşmiyor")
+        if lock.get("calibration_id") != "class_calibration_v1":
+            raise PreflightError("Ders kalibrasyonu ID tutarsız")
+        if (cal.get("calibration_id") != "class_calibration_v1"
+            or cal.get("data_origin") != "single_source_24ghz_direct_dbm"
+            or cal.get("status") != "APPROVED_FOR_TEACHING_ONLY"
+            or cal.get("schema_version") != "coursework-1.0"):
+            raise PreflightError("Ders kalibrasyon dosyasının türü/onayı hatalı")
+        if cal.get("unit_count") != 1 or not math.isclose(
+                float(cal.get("band_ghz", -1)), 2.4, abs_tol=1e-9):
+            raise PreflightError("Onaylanan tek-kaynak model yalnız 2,4 GHz içindir")
+        if not math.isclose(float(cal.get("reference_loss_db", -1)), friis(2.4), abs_tol=1e-5):
+            raise PreflightError("2,4 GHz 1 m Friis referans kaybı tutarsız")
+        if lock.get("transfer_policy_id") != "transfer_24_to_5ghz_v1" or lock.get(
+                "usage_scope") != "only_instructor_approved_coursework_5ghz_same_n_transfer":
+            raise PreflightError("Ders 5 GHz aktarım yetkisi veya kapsamı hatalı")
+        transfer_file = file.parent / "transfer_24_to_5ghz_v1.json"
+        if not transfer_file.is_file() or sha256_file(transfer_file) != lock.get("transfer_sha256"):
+            raise PreflightError("5 GHz aktarım belgesi veya SHA-256 doğrulaması eksik")
+        transfer = read_json(transfer_file)
+        if (transfer.get("status") != "APPROVED_FOR_TEACHING_ONLY"
+            or transfer.get("source_calibration_id") != "class_calibration_v1"
+            or transfer.get("policy") != "equal_n_and_band_specific_friis_reference_loss"
+            or not math.isclose(float(transfer.get("source_band_ghz", -1)), 2.4, abs_tol=1e-9)
+            or not math.isclose(float(transfer.get("target_band_ghz", -1)), 5.0, abs_tol=1e-9)
+            or not math.isclose(float(transfer.get("reference_loss_target_db", -1)), friis(5.0), abs_tol=1e-5)):
+            raise PreflightError("5 GHz aktarım belgesi fiziksel varsayım/parametre tutarsız")
+        for key, copied in (("n_textbook","n_5_p0"),("n_median","n_5_p1"),
+                             ("n_q1","n_5_p2_sensitivity"),("n_q3","n_5_p3_sensitivity")):
+            if not math.isclose(float(cal.get(key, -1)),float(transfer.get(copied, -2)), abs_tol=1e-8):
+                raise PreflightError(f"Aktarım n parametreleri eşleşmiyor: {key}")
+        n0, q1, med, q3 = [float(cal[k]) for k in
+            ("n_textbook", "n_q1", "n_median", "n_q3")]
+        if (not all(math.isfinite(n) and n > 0 for n in (n0,q1,med,q3))
+            or not math.isclose(n0, 2.0, abs_tol=1e-9)
+            or not q1 <= med <= q3):
+            raise PreflightError("Ders P0/P1/P2/P3 exponent sırası/değerleri hatalı")
+        print("DERS PROFİLİ: P1 tek 2,4 GHz kaynağı; 5 GHz teorik aynı-n aktarımı. "
+              "P2/P3 yalnız duyarlılıktır; gerçek sınıf çeyrekleri değildir.")
+        return
     if lock.get("status") != "approved" or lock.get("calibration_id") != "class_calibration_v1":
         raise PreflightError("Onay kilidi onaylı class_calibration_v1 kaydı değil")
     if sha256_file(file) != expected_sha:
@@ -133,6 +177,12 @@ def plan_runs(matrix: dict, cal: dict, output: Path) -> list[tuple[tuple[str, st
         merged = dict(matrix.get("base_args", {}))
         merged.update(case["args"])
         merged = {k: resolve(v, cal) for k, v in merged.items()}
+        if cal.get("data_origin") == "single_source_24ghz_direct_dbm":
+            band = float(merged.get("bandGHz", 5))
+            if band not in (2.4, 5.0):
+                raise PreflightError("Ders aktarım profili yalnız 2,4 ve 5 GHz içindir")
+            if not math.isclose(float(merged.get("referenceLossDb", -1)), friis(band), abs_tol=1e-5):
+                raise PreflightError(f"Frekansa özgü Friis referans kaybı hatalı: {scenario}")
         if "outputCsv" in merged or "scenarioId" in merged or "projectId" in merged or "run" in merged:
             raise PreflightError("Matris kimlik/çıktı alanlarını override edemez")
         model = merged.get("modelLabel")
