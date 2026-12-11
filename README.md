@@ -1,5 +1,7 @@
 # BTÜ Ölçüm-Kalibrasyonlu Kablosuz Ağlar / ns-3 (2026–2027)
 
+> **11 Aralık 2026 — Güncel ders kararı:** Makale hedefi bulunmuyor; yeni saha ölçümü zorunlu değil. Ortak değerler **P0=2, P1=2.318706, P2=2.181795, P3=2.632628**. P1 tek 2,4 GHz dBm kaynağından geldiği için gerçek sınıf medyanı değil; P2/P3 tek-kaynak duyarlılık seviyeleridir. 5 GHz için aynı-n aktarım varsayımı ve frekansa özgü 1m Friis uygulanır. [Güncel kalibrasyon yönergesi](docs/CLASSROOM_CALIBRATION_V1.md). **Aşağıdaki eski 5 GHz / dört laboratuvar grubu kalibrasyon anlatımı tarihsel plandır; bu ders sürümünde uygulanmaz.**
+
 Bu depo, **Kablosuz Ağlar** dersi dönem projesi için ortak araştırma ve simülasyon altyapısıdır.
 
 Temel yaklaşımımız:
@@ -16,7 +18,7 @@ Tüm gruplar aynı ölçüm-temelli propagation baseline'ını, aynı seed/run p
 - Aynı AP/BSSID, bant, LOS rota ve yeterli tekrar koşullarına sahip **en az 4 eski lab grubu** geçerliyse bu verilerden tek bir sınıf kalibrasyonu hesaplanır. Aksi durumda eski L01–L06 ekipleri 5. hafta aynı 5 GHz AP, rota, cihaz ve ölçüm yöntemiyle 1/2/4/8/12 m noktalarında üçer tekrar alır; yeni kampanya tek başına kalibrasyon kaynağı olur.
 - Her geçerli eski laboratuvar grubu için bir `n` tahmini yapılır. **P1 = bu n değerlerinin medyanı**, **P2 = Q1 (%25 çeyrek)**, **P3 = Q3 (%75 çeyrek)**. Çeyrek hesabında `QUARTILE.INC` yöntemi kullanılır. P0'ın n değeri sabit 2'dir.
 - **P05'te P0/P1/P2/P3 zorunlu core'dur; diğer projelerde P0/P1 core, P2/P3 çoğunlukla optional/sensitivity'dir.**
-- `calibration/outputs/calibrated-channel.json` içindeki mevcut sayılar **SENTETİK ÖRNEKTİR**, 2026 sınıfının ölçümleri değildir. Eğitmen **6. haftada class_calibration_v1** kaynağını/sürümünü yayımlamadan ve ns-3.48 starter compile/smoke-test onayı vermeden gerçek core campaign başlamamalıdır.
+- `calibration/outputs/calibrated-channel.json` içindeki mevcut sayılar **SENTETİK ÖRNEKTİR**, 2026 sınıfının ölçümleri değildir; bunun yerine `calibration/outputs/class_calibration_v1.json` ders sürümünü kullanın. Eğitmen **6. haftada class_calibration_v1** (eski tasarım; güncel ders kararı yukarıda) kaynağını/sürümünü yayımlamadan ve ns-3.48 starter compile/smoke-test onayı vermeden gerçek core campaign başlamamalıdır.
 - Yeni açıklamalı öğrenci Word belgeleri ve Excel matrisi v2.0, konu/kalibrasyon/notlandırma açısından öncelikli kaynaktır.
 
 ## Hedef ortam
