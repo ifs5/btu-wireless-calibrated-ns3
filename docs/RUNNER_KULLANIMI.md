@@ -1,94 +1,59 @@
-# Güvenli ns-3 deney çalıştırıcısı — kullanım ve onay süreci
+# Güvenli ns-3 çalıştırıcısı — v2 öğrenci kullanım kılavuzu
 
-> **11 Aralık 2026 — GÜNCEL v2 KARARI:** Beş ayrı grubun (125 kayıt; üç yüzde→yaklaşık dBm, iki doğrudan dBm) tahminleri eşit ağırlıkla kullanıldı: **P0=2.000000, P1=0.489060 (grup medyanı), P2=0.321420 (grup Q1), P3=1.650886 (grup Q3)**. 2,4/5 GHz için aynı n varsayımı ve frekansa özel 1m Friis kaybı uygulanır. **v1 tek-grup değerleri geçersizdir**. [Ayrıntılı güncel politika](CLASSROOM_CALIBRATION_V2.md). Aşağıdaki eski 5 GHz ve dört grup koşulları tarihsel tasarımdır; güncel ders sürümü için uygulanmaz.
+**11 Aralık 2026, güncel talimat.** Beş laboratuvar grubunun 125 ölçümünden üretilmiş `class_calibration_v2.json` kullanılır. P0=2; P1=0.489060; P2=0.321420; P3=1.650886. 5 GHz koşullarında ortak n varsayımı, frekansa özel 1 m Friis referans kaybı uygulanır. Bu değerler saha doğrulaması değil **ders simülasyon girdisi**dir. [Kaynak](CLASSROOM_CALIBRATION_V2.md).
 
-Bu belge **eğitmen tarafından sağlanan otomasyonun** nasıl kullanılacağını açıklar. Öğrencinin kendisine ait kod geliştirme, kabul testleri, analiz ve yorum yapma sorumluluğunu ortadan kaldırmaz.
+## Çalışma izni — merkezî onay beklenmez
 
-## A. Şu anda güvenle yapılabilecek işlem: dry-run
+P01, P02, P04–P11, P13, P16 grupları, **kendi ns-3.48 ortamlarında P0/P1 pilotu PASS olursa** tam core matrisi çalıştırabilir. Eğitmenin bağımsız smoke-test kapısı açık kalsa da öğrenci beklemek zorunda değil. Özel starter P03/P12/P14/P15 için durum farklı; [pilot yönergesi](STUDENT_PILOT_GATE.md).
+
+## Adım 1 — Dry-run (dosyalara dokunmaz)
 
 ```bash
 python3 scripts/run_matrix.py \
   --ns3-root /path/to/ns-3.48 \
-  --matrix projects/P01/matrix.json \
+  --matrix projects/P06/matrix.json \
+  --calibration calibration/outputs/class_calibration_v2.json \
   --dry-run
 ```
 
-Bu işlem yalnızca 50 simülasyon komutunu **listeler**. ns-3'ü derlemez/çalıştırmaz; sonuç klasörü, CSV veya scratch dosyası oluşturmaz, mevcut dosyaları silmez. Mevcut sentetik JSON sayıları yalnızca örnek komut oluşturmak için kullanılır; bunlardan bilimsel sonuç çıkarılmaz.
+Komutları listeler, **derleme/gerçek koşu yapmaz**. Dry-run, kalibrasyon SHA-256 kilidinin geçtiğinin de kanıtı değildir.
 
-**P03/P12/P14/P15** özel starter gerektirdiğinden bu ortak script onları bilerek çalıştırmaz.
+## Adım 2 — P0/P1 gerçek öğrenci pilotu
 
-## B. Neden gerçek koşu bugün otomatik başlamıyor?
-
-Önce eski altı beş kişilik laboratuvar grubunun LOS RSSI–mesafe ham verileri eğitmen tarafından incelenir. En az dört geçerli bağımsız set varsa her biri için n hesaplanır ve sınıf medyan/Q1/Q3 değerleri alınır; değilse dokümandaki standart yeniden ölçüm yapılır.
-
-Eğitmen şu iki dosyayı yalnızca audit sonrasında yayımlar:
-
-1. `calibration/outputs/class_calibration_v2.json` — gerçek ölçümden hesaplanan sınıf n değerleri.
-2. `calibration/APPROVED_CORE_CALIBRATION_v2.json` — gerçek JSON dosyasının kilitlenmiş SHA-256 özeti.
-
-**GÜNCELLEME 11.12.2026 (v2):** Beş gruptan hesaplanan güncel sınıf dosyaları yayımlandı. Yukarıdaki yalnız 5 GHz gerçek ölçüm varsayımı tarihsel kalmıştır; [CLASSROOM_CALIBRATION_V2.md](CLASSROOM_CALIBRATION_V2.md) açıklaması önceliklidir.
-
-Gerçek sınıf JSON'unda eski alanlara ek olarak şu bilgiler bulunur:
-
-```json
-{
-  "calibration_id": "class_calibration_v1",
-  "data_origin": "measured_los",
-  "band_ghz": 5.0,
-  "unit_count": 6,
-  "n_textbook": 2.0,
-  "n_median": 2.2,
-  "n_q1": 1.95,
-  "n_q3": 2.45,
-  "reference_loss_db": 46.427183
-}
+```bash
+python3 scripts/student_pilot.py --project P06 --ns3-root /path/to/ns-3.48
 ```
 
-**DİKKAT: Bu değerler yalnız şema örneğidir; gerçek sınıf verisi değildir.** `unit_count` kabul edilen gerçek eski laboratuvar grubu sayısıdır; en az dört olmalıdır. Diğer alanlar `estimate_calibration.py` ile elde edilen gerçek çıktılardan korunur.
+Geçici minik matris, P06 için 2 m P0+P1 olmak üzere iki gerçek koşu üretir; **orijinal 50 koşuluk matris değişmez**. P09 için iki bantta dört pilot çalıştırır. Çıktı `results/P06_pilot.csv`, manifest ve `results/P06_pilot_check.json`; **PASS** görülmeden tam core başlatılmaz.
 
-Eğitmen bu **gerçek dosya** için örneğin macOS'ta `shasum -a 256 calibration/outputs/class_calibration_v1.json` veya Linux'ta `sha256sum ...` ile hash hesaplar ve aşağıdaki biçimde onay kaydı yayımlar:
+Eski pilot sonuçları korunur. Yeniden pilot çalıştırılacaksa `--overwrite` bilinçli verilir. `scratch/btu-calibrated-wifi.cc` mevcut kaynakla farklıysa runner **otomatik ezmez**.
 
-```json
-{
-  "status": "approved",
-  "calibration_id": "class_calibration_v1",
-  "sha256": "BURAYA_64_HANELI_GERCEK_SHA256"
-}
-```
-
-Bu kilit yalnız **kazara yanlış dosya kullanılmasını önleyen bütünlük kontrolüdür**, dijital imza veya verinin bilimsel doğruluğu için otomatik kanıt değildir. Audit, kabul/ret gerekçeleri ve ders kalibrasyonu eğitmen sorumluluğundadır. Öğrenciler kendileri onay dosyası üretmemelidir.
-
-## C. Onaylı starter release sonrasında gerçek çalışma
-
-Öğrenci kendi private geliştirme reposunda uygun değişikliklerini ve proje testlerini tamamladıktan sonra:
+## Adım 3 — P06 tam 50 koşu (pilot PASS sonrasında)
 
 ```bash
 python3 scripts/run_matrix.py \
   --ns3-root /path/to/ns-3.48 \
-  --matrix projects/P01/matrix.json \
-  --calibration calibration/outputs/class_calibration_v1.json
+  --matrix projects/P06/matrix.json \
+  --calibration calibration/outputs/class_calibration_v2.json
 ```
 
-- **Ön kontrol:** Matrisin kimlikleri, placeholder'ları, kalibrasyon içeriği ve SHA-256 kilidi incelenir.
-- **Kaynak koruma:** ns-3 `scratch/btu-calibrated-wifi.cc` içinde farklı içerikli dosya varsa otomatik üzerine yazılmaz.
-- **Çıktı koruma:** `results/P01_raw.csv` veya manifest zaten varsa çalışma başlamadan reddedilir.
-- **Tam çalışma:** Runner ayrı ve gizli bir `.pending.csv` dosyasına yazar; bütün beklenen run kimlikleri tamamlanmadan final CSV oluşturulmaz/değişmez.
-- **Başarı:** `results/P01_raw.csv` yanında `results/P01_raw.csv.manifest.json` oluşur. Manifest; kullanılan matris, kalibrasyon, starter ve çıktı SHA-256 değerlerini içerir.
-- **Hata:** Mevcut final CSV korunur. Kısmi `.pending.csv` dosyası inceleme için bırakılır; tam bilimsel sonuç sayılmaz.
+- V2 kalibrasyon SHA-256 ve 2,4→5 GHz teorik aktarım dosyası kilidi, gerçek koşuda kontrol edilir.
+- Geçici `.pending.csv` tamamlanmadan final sonuç değiştirilmez.
+- Final `results/P06_raw.csv` yanında `results/P06_raw.csv.manifest.json` olur.
+- Eski sonuç varsa durur; yalnız yeni tam deney için `--overwrite` açık verilirse değiştirir.
+- Kısmi koşu tamamlanmış sayılmaz, `--resume` yoktur.
 
-Yeni bir tam koşuyla mevcut final sonuç dosyasını değiştirmek **bilinçli olarak** istenirse `--overwrite` kullanılır. Son koşunun eksik run'larından devam etme (`--resume`) **henüz desteklenmiyor**; eksikmiş gibi gösterilen sonuçlar otomatik birleştirilmez.
-
-## D. Öğrencinin teslimi ve sonuçların korunması
-
-- Matris dosyasını, onaylı kalibrasyon sürümünü, commit bilgisini ve manifest'i kaydedin.
-- Raw CSV'yi **elle değiştirmeyin**; grafikler için ayrı analysis script'leri yazın.
-- Public repo'nun `.gitignore` dosyası `results/*.csv` dosyalarını varsayılan olarak yoksayar. Private grup deposunda gerekiyorsa `git add -f results/P01_raw.csv` ile **bilinçli** ekleyin veya özel bir `data/raw/` dizininde uygun gizlilikle saklayın. Öğrenciye/kişiye ait veri public repoya gönderilmez.
-- `validate_results.py` temel CSV biçim kontrolü sağlar; **PHY/MAC modelinin fiziksel doğruluğu için yeterli değildir**. Projeye özgü mekanizma kabul testleri ayrıca gerekir.
-
-## E. Test komutu ve sınırlılık
+## Adım 4 — CSV ve analiz
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 scripts/validate_results.py results/P06_raw.csv
+python3 scripts/aggregate_results.py results/P06_raw.csv --output results/P06_summary.csv
 ```
 
-**Güvenlik ve v2 onay testleri**, simülasyonu taklit eden küçük bir `fake ns3` uygulamasıyla yerelde geçmiştir. Gerçek ns-3.48 C++ compile/P01 uçtan uca smoke-test **ayrı ve henüz geçilmemiş** kontrol kapısıdır. Bu nedenle öğrenci release'i ilan edilmemiştir.
+Raw CSV/manifest, kullanılan commit/ns-3 sürümü ve analiz kodunu private repo'da koruyun. `validate_results.py` sözdizimi/temel sayı kontrolüdür, doğru fiziksel model veya bütün proje mekanizması testi değildir. Öğrencinin kendi `STUDENT_TASKS.md` programlama ve kabul testleri gereklidir.
+
+## Hata alınırsa
+
+Pilot hatasını ve ns-3 sürümünü ders asistanına gönderin. Merkezî smoke-test henüz tamamlanmamış olabilir; **öğrencinin yerel PASS'i çalışma izni için yeterlidir**. P03/P12/P14/P15 özel asgari başlangıç gerektirir, normal komutlarla çalışmaz.
+
+Eski `calibrated-channel.json` demo dosyası ve tarihsel `class_calibration_v1.json` kullanılmaz. Onay lock dosyası otomatik algılanır: `calibration/APPROVED_CORE_CALIBRATION_v2.json`.

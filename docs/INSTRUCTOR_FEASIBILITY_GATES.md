@@ -1,48 +1,42 @@
-# Eğitmen — Minimum Starter ve Kabul Kapıları
+# Eğitmen fizibilite kapıları — öğrenci bekleme politikasından ayrı
 
-> **11 Aralık 2026 — GÜNCEL v2 KARARI:** Beş ayrı grubun (125 kayıt; üç yüzde→yaklaşık dBm, iki doğrudan dBm) tahminleri eşit ağırlıkla kullanıldı: **P0=2.000000, P1=0.489060 (grup medyanı), P2=0.321420 (grup Q1), P3=1.650886 (grup Q3)**. 2,4/5 GHz için aynı n varsayımı ve frekansa özel 1m Friis kaybı uygulanır. **v1 tek-grup değerleri geçersizdir**. [Ayrıntılı güncel politika](CLASSROOM_CALIBRATION_V2.md). Aşağıdaki eski 5 GHz ve dört grup koşulları tarihsel tasarımdır; güncel ders sürümü için uygulanmaz.
+**11 Aralık 2026 kararı:** Ortak starter kullanan P01/P02/P04–P11/P13/P16 projeleri, **öğrencinin kendi ns-3.48 sisteminde başarılı P0/P1 pilotundan sonra** tam core deneylerini başlatabilir. Eşzamanlı merkezi denetim bu izin için bekleme koşulu değildir. [Pilot prosedürü](STUDENT_PILOT_GATE.md) · [Kalibrasyon v2](CLASSROOM_CALIBRATION_V2.md).
 
-Bu sayfa **öğrenci çözümü içermez**; yalnız eğitmenin hazır etmesi ve doğrulaması gereken asgari başlangıç koşullarını tanımlar.
+## K0 — Ortak altyapı (merkezî denetim açık)
 
-## K0 · Güvenilir ortak altyapı
+- [x] Onaylı v2 JSON + SHA-256 kilidi yayımlandı; v1 tarihsel dosya olarak korundu.
+- [x] Dry-run, mevcut sonuç koruması, SHA-256 ve işlemden önce onay kontrolleri tasarlandı.
+- [x] Ortak starter'lar için geçici P0/P1 mini-matrix ve CSV doğrulama aracı eklendi.
+- [ ] Güncel **v2 + pilot** testlerinin tümü bağımsız çalıştırılarak geçti.
+- [ ] Eğitmenin ayrı ns-3.48 ortamında gerçek common C++ derleme/smoke-test kanıtı elde edildi.
+- [ ] P01 P0/P1 ve P06 pilotu için fiziksel özellik anlamlandırma denetimi yapıldı.
 
-**2026-10-18 ara durum:** Python runner'ın dry-run / output koruma / sahte kalibrasyon reddi / açık overwrite denetimleri **12 yerel fake-ns3 testi** ile geçti. Bu, gerçek ns-3.48 compile/smoke-test değildir. Kod ve test: `scripts/run_matrix.py`, `tests/test_run_matrix_safety.py`; süreç: [RUNNER_KULLANIMI.md](RUNNER_KULLANIMI.md).
+Merkezi PASS **henüz ilan edilmemiştir**, fakat bir ortak-starter grubunun kendi pilotu PASS ise çalışmaya devam etmesi için bu kapıların kapanmasını beklemesi gerekmez.
 
+## K1 — Öğrenci proje mekanizması ve kabul kanıtı
 
-- [ ] `run_matrix.py --dry-run` hiçbir sonuç dosyasını silmiyor; mevcut sürümde tehlikeli silme davranışı var.
-- [ ] Gerçek çalıştırmada overwrite/resume kararı açık; sonuçların sessizce silinmesi mümkün değil.
-- [ ] Sentetik `calibrated-channel.json` ile gerçek core çalışma fail-closed engelleniyor; `class_calibration_v1` için sürüm/kaynak kaydı var.
-- [ ] ns-3.48 üzerinde common C++ başarıyla derlendi ve P01 P0/P1 mini koşusu CSV üretti.
-- [ ] Minimum mekanizma doğrulaması, sadece CSV şema doğrulamasıyla karıştırılmıyor.
+- Öğrenci değişkenin yalnız etikette değil, gerçek ns-3 yapılandırmasında değiştiğini sınar.
+- P06: mesafe ve (n) ile KPI kayıtları + öğrenciye ait eşik algoritması ve sınır testleri.
+- P07: mevcut 8 m sabit uzaklıktan kesin fiziksel kapsama yarıçapı iddia edilmez.
+- P09: karma-bant n'nin ortak varsayım olduğu ve 1 m Friis loss'un banda göre değiştiği anlatılır.
+- P11/P13: PHY/MCS ve standard yapılandırmasının geçerliliği proje bazında kontrol edilir.
+- P08/P16: per-STA / time-binned analiz kodu öğrenciye bırakılır.
 
-## K1 · 12 ortak-starter proje
+Öğrenci pilotu PASS, **bilimsel yorum veya öğrencinin yazması gereken kod tamamlandı** demek değildir.
 
-- [ ] İlgili parametre değiştiğinde **gerçek PHY/MAC/topology uygulaması** değişiyor; sadece sonuç etiketini değiştirmek yeterli değil.
-- [ ] Öğrenciye kalacak per-STA, time-bin, ek metrik/analiz modüllerinin **hazır çözümü public kodda yok**.
-- [ ] P07'de 8 m'den coverage radius iddiası çıkarılmıyor; P09'un çapraz bant n varsayımı açıklanıyor.
-- [ ] P11'in data/control mode yapılandırması doğru; P13 iki standardı aynı anlamlı koşullarda karşılaştırıyor.
-- [ ] P16 time-bin kayıtları ve P08 per-client konumsal kayıtlar teknik olarak mümkün; çözümleri öğrenciye bırakılıyor.
+## K2 — Özel başlangıçlar
 
-## K2 · Özel projeler — yalnız çalışır başlangıç
-
-| Proje | Eğitmen verecek | Öğrenci yazacak |
+| Proje | Önce gerekli minimum iskelet | Öğrencinin devam eden işi |
 |---|---|---|
-| P03 | İki hidden STA→AP + trafik + RTS kapalı + ortak kanal | RTS ON/OFF, retry/drop ölçümü, güvenilir kanıt |
-| P12 | İki AP + STA association + UDP + same channel | Same/separate channel plan, per-BSS sayaç |
-| P14 | QoS-capable AP/STA + iki traffic flow | ToS→AC eşleme, BE load senaryosu, per-class metrik |
-| P15 | HE AP→çoklu STA **downlink** UDP + OFDMA kapalı | MU scheduler ON/OFF, per-STA KPI, gerçek DL MU frame kanıtı |
+| P03 | İki hidden STA→AP, RTS OFF, UDP, temel CSV | RTS ON/OFF, retry/drop kanıtı |
+| P12 | İki AP/BSS + associate STA ve UDP aynı kanal | same/separate kanal planı, per-BSS metrik |
+| P14 | QoS-capable AP/STA ve iki sınıf trafik | ToS→AC, BE yük koşulları, per-class delay |
+| P15 | HE AP→çoklu STA downlink UDP, OFDMA OFF | scheduler ON/OFF, per-STA KPI, gerçek DL MU trace |
 
-Bunlar **henüz tamamlanmadı**. Eğitmen bu başlangıçları ns-3.48'de derleyip asgari bağlantı testi yapmadan öğrencilere 'çalışır starter' sunmaz. P15 resmî ns-3 Wi-Fi modelinde MU scheduler varsayılan olarak bağlı değildir; yalnız scheduler işaretini değiştirmek, gerçek DL OFDMA kullanıldığını kanıtlamaz.
+Bu özel starter'lar mevcut ortak repo koşusunun PASS olmasıyla doğrulanmış sayılmaz. Öğrenciler beklerken rapor/analiz ve test hazırlığını ilerletebilir; gerekli minimum altyapı gecikmesi eğitmen sorumluluğudur.
 
-## K3 · Bütün projeler için kabul yaklaşımı
+## K3 — Teslim / değerlendirme
 
-1. Öğrenci ana kod geliştirmesini private repoda commit eder; eğitmen baseline ile farkı inceler.
-2. Olumlu ve sınır/olumsuz sentetik test + en az bir gerçek ns-3 koşusu aranır.
-3. Testler **belirli bir performans artışını değil** doğru ölçüm ve mekanizmayı sınar.
-4. Fiziksel donanım satın alma veya kampüs AP'lerini yeniden yapılandırma zorunluluğu yoktur.
-5. Öğrenci sözlü savunmada kodu, kendi kararını ve sonuçların sınırlılığını açıklar.
-6. Aynı 100 puanlık rubrik ve frozen matrix korunur; bu sözleşmeler yeni not kalemi oluşturmaz.
+Öğrencinin private GitHub commit'leri, kendi kodlaması, pozitif ve sınır/negatif testi, raw CSV, rapor/analiz, `AI_USAGE.md` ve sözlü savunması incelenir. Kodu kaç satır yazdığı puan kriteri değildir. Dondurulmuş 16 deney matrisi ve mevcut 100 puanlık rubrik değişmez.
 
-## Bir sonraki yürütme adımı
-
-K0 güvenlik düzeltmeleri → common ns-3.48 gerçek P01 smoke-test → specialized dört **minimum iskelet** → 16 proje için instructor feasibility kontrolü → öğrenci tag/release. Bu belge hiçbir kapıyı geçilmiş olarak işaretlemez.
+Bu belge makale hedefi veya bilimsel yayın için ayrı kapı içermez.

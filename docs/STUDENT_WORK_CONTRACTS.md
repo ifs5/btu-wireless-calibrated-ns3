@@ -13,7 +13,7 @@
 
 **Yeterli sayılmaz:** yalnız parametreleri değiştirmek, 20–80 simülasyonu çalıştırmak, hazır sonucu kopyalamak. **Zorunlu öğrenci kanıtı:** (1) anlamlı C++/Python değişikliği, (2) bir olumlu ve bir sınır/olumsuz durumu kapsayan test, (3) veriden üretilmiş proje grafiği ve teknik yorum. Satır sayısı ölçüt değildir.
 
-**Hazırlık durumu:** Bunlar yazılım tasarım/kabul ölçütleridir. ns-3.48 compile/smoke-test ve `class_calibration_v1` henüz tamamlanmadı. P03/P12/P14/P15 özel iskeletler henüz public repoda yok. Bunları çalışır öğrenci starter'ı diye tanıtmayın.
+**Güncel durum (11 Aralık 2026):** `class_calibration_v2` GitHub'da. Ortak starter kullanan 12 projede öğrencinin kendi ns-3.48 ortamında [P0/P1 pilotu PASS](STUDENT_PILOT_GATE.md) olması tam koşuya geçiş için yeterlidir; merkezî eğitmen onayı beklenmez. P03/P12/P14/P15 özel starter'lar henüz tamamlanmadı; bu dört proje istisnadır.
 
 ## Projeler
 
@@ -40,7 +40,7 @@
 
 ## Ön koşullar ve sürüm
 
-- Gerçek sınıf verisi `class_calibration_v1` yayımlanmadan demo JSON ile bilimsel sonuç üretilmez.
+- Dersin onaylı `class_calibration_v2` dosyası kullanılacak; v1 ve demo dosyalarıyla sonuç üretilmeyecek.
 - P07 tek mesafe tarar: 'coverage radius' yerine 8 m hizmet eşiği karşılaştırılır.
 - P15 için DL OFDMA'yı ölçmek **AP→STA downlink trafik ve gerçek MU frame kanıtı** gerektirir.
 - Özel starter'lar tüm protokolü öğrencilerin sıfırdan yeniden yazması anlamına gelmez.

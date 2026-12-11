@@ -1,25 +1,35 @@
-# Eğitmen Release Kontrol Listesi
+# Eğitmen kalite kontrolleri ve öğrenci deney izni — 11 Aralık 2026
 
-Öğrenci starter sürümünü yayınlamadan önce tamamlanmalıdır.
+**Karar:** Ortak starter kullanan 12 projede **öğrencinin kendi ortamındaki PASS P0/P1 pilotu**, tam matrisi çalıştırmasına izin verir. **Merkezî eğitmen smoke-test veya release etiketi beklenmez.** Bu, merkezi kalite kontrolünün tamamlandığını söylemek değildir. [Öğrenci pilot yönergesi](STUDENT_PILOT_GATE.md).
 
-- [ ] Public GitHub repo oluşturuldu; `LICENSE` altında GPL-2.0 lisans metni mevcut.
-- [ ] Course starter release tag'i oluşturuldu/donduruldu (öneri: `student-starter-v1.0`).
-- [x] Matrix runner dosya koruması / demo-calibration guard için **12 mock ns-3 testi** geçti (gerçek ns-3 testleri yerine geçmez).
-- [ ] Gerçek `class_calibration_v1.json` ve `calibration/APPROVED_CORE_CALIBRATION.json` SHA-256 kilidi yayınlandı.
-- [ ] Ortak ortamın ns-3.48 olduğu doğrulandı.
-- [ ] `ns3/btu-calibrated-wifi.cc` aynı ortamda compile edildi.
-- [ ] P01 için en az bir P0 ve bir P1 case uçtan uca çalıştırıldı.
-- [ ] Smoke-test CSV üzerinde `validate_results.py` ve `aggregate_results.py` çalıştırıldı.
-- [ ] P03/P12/P14/P15 specialized starter'ları `ADVANCED_STARTERS.md` içindeki resmî ns-3.48 örneklerinden uyarlandı ve smoke-test edildi.
-- [ ] Measurement CSV schema ve class calibration version donduruldu.
-- [ ] Synthetic calibration JSON ancak veri audit'inden sonra gerçek sınıf kalibrasyonu ile değiştirildi.
-- [ ] Her project matrix için core-run budget grading specification ile karşılaştırıldı.
-- [ ] Öğrenci geliştirme repolarının grading bitene kadar private olacağı duyuruldu.
-- [ ] Project Specification, Proposal Template ve AI Policy LMS/repo üzerinden dağıtıldı.
+## 1. Öğrenciye yönelik mevcut imkânlar
 
-## Yayına dönük ek kontroller
+- [x] Beş-grup `class_calibration_v2.json` ve aktarım kilidi GitHub'da yayımlandı.
+- [x] 12 ortak proje için P0/P1 eşleşmiş minimal pilot aracı yazıldı (`scripts/student_pilot.py`).
+- [x] Eski kalibrasyon v1'e bağlı bekleme yönergeleri güncellendi.
+- [ ] Her öğrenci grubunun kendi yerel P0/P1 pilotu **PASS**; bu durum ancak o öğrenciye ait çıktıdan anlaşılır.
+- [ ] Her grup kendi Pxx `STUDENT_TASKS.md` geliştirmesini, kabul testini ve analizini tamamladı.
 
-- [ ] Heterojen sınıf ölçümlerinden ayrı bir controlled reference measurement campaign planlandı.
-- [ ] Calibration'da kullanılmayan hold-out measurement point/session ayrıldı.
-- [ ] Dersin exploratory sonuçlarından temsilî senaryolar seçildikten sonra publication rerun manifest donduruldu.
-- [ ] Öğrenci notları ve kişisel öğrenme verileri teknik research dataset'in dışında tutuldu.
+## 2. Eğitmen bağımsız kalite kontrolleri — **öğrenciyi bekletmeyen**
+
+- [ ] `python3 -m unittest discover -s tests -v` tüm güncel testler geçti (önceki 12 fake-ns3 testi geçmiş olsa da **v2 ve pilot değişiklikleri yeniden doğrulanmadı**).
+- [ ] Ayrı ns-3.48 ortamında common C++ derleme ve bir P0/P1 **gerçek koşu** doğrulandı.
+- [ ] CSV `validate_results.py`, `aggregate_results.py`, manifest hash ve birim tutarlılığı kontrol edildi.
+- [ ] 12 common projenin en az bir pilot senaryosu bağımsız doğrulandı.
+- [ ] Tam öğrenci starter release etiketi/dondurulması (isteğe bağlı; geriye dönük zorunlu değil).
+- [ ] Public repo ve private öğrenci çalışma ağacı/AI kullanım kuralları duyuruldu.
+
+## 3. Özel starter gerektiren projeler — **ayrı teknik risk**
+
+- [ ] P03 hidden terminal ve RTS/CTS asgari başlangıcı.
+- [ ] P12 gerçek iki-BSS topolojisi.
+- [ ] P14 QoS/EDCA sınıf bazlı başlangıç.
+- [ ] P15 HE downlink/OFDMA başlangıcı ve gerçek MU kanıtı.
+
+Bu dört proje için ortak `run_matrix.py` ve `student_pilot.py` geçerli değildir. Tam deney izni, asgari proje mekanizması üzerinde ayrıca doğrulama gerektirir; öğrenci mevcut hazırlık ve analiz işlerine devam edebilir.
+
+## 4. Kapanış kanıtı
+
+Öğrenci pilotu geçtiyse: pilot CSV + manifest + `Pxx_pilot_check.json` ve commit bilgisi. Sonraki core: raw CSV + manifest + validator/summary + projeye özgü test/rapor.
+
+Yüzde→dBm dönüştürme ve karma bantların ortak n altında birleştirilmesi **yalnız eğitim modeli** içindir; bilimsel yayın veya saha doğrulaması amacı yoktur. Öğrencilerden yeni saha ölçümü istenmiyor.

@@ -1,23 +1,26 @@
-# Ortam Kurulumu
+# ns-3.48 ortamı ve öğrenci pilotu (11 Aralık 2026)
 
-Hedef simulator: **ns-3.48**. Ders kapsamında desteklenen ortak ortam Linux/Ubuntu'dur.
+**Ortak hedef:** ns-3.48 (Linux/Ubuntu önerilir), Python 3.10+. Projelerde `class_calibration_v2.json` kullanılır; v1 ve sentetik demo geçersizdir.
 
-## Önerilen kurulum/doğrulama akışı
-
-1. ns-3.48'i resmî ns-3 release/project source üzerinden edinin ve build edin.
-2. Önce ns-3 build tree'yi doğrulayın ve resmî bir Wi-Fi örneğini çalıştırın.
-3. Common-starter projeler için bu repodan önce `--dry-run` çalıştırın:
+1. ns-3.48 kaynak kodunu resmî ns-3 dağıtımından kurun; `./ns3` ve `scratch/` klasörünün bulunduğunu doğrulayın.
+2. Bir resmî ns-3 Wi-Fi örneğinin çalıştığını kontrol edin.
+3. Bu repo kökünde P06 örneği için `--dry-run` yapın:
 
 ```bash
-python3 scripts/run_matrix.py \
-  --ns3-root /path/to/ns-3.48 \
-  --matrix projects/P01/matrix.json \
-  --dry-run
+python3 scripts/run_matrix.py --ns3-root /path/to/ns-3.48 \
+  --matrix projects/P06/matrix.json \
+  --calibration calibration/outputs/class_calibration_v2.json --dry-run
 ```
 
-4. **Tek başına `--dry-run` seçeneğini kaldırmayın.** Eğitmen tarafından yayımlanmış gerçek `class_calibration_v1.json`, onay SHA-256 kilidi ve derleme/smoke-test onayı gerekir. Gerçek koşuda `--calibration calibration/outputs/class_calibration_v1.json` ekleyin. Ayrıntılar: [`docs/RUNNER_KULLANIMI.md`](../docs/RUNNER_KULLANIMI.md).
-5. P03/P12/P14/P15 specialized projeleri `docs/ADVANCED_STARTERS.md` akışını izler ve single-AP common engine yerine belirtilen resmî ns-3.48 örneğinden başlar.
+4. **Kendi ortamınızda P0/P1 pilotu:** eğitmenin merkezî onayını **beklemeden** aşağıdaki komutu çalıştırın:
 
-## Reproducibility kuralı
+```bash
+python3 scripts/student_pilot.py --ns3-root /path/to/ns-3.48 --project P06
+```
 
-Eğitmen onayı olmadan proje sırasında simulator sürümünü yükseltmeyin. Final repo'da exact ns-3 version, compiler/OS, calibration JSON hash, matrix file ve seed/run policy belgelenmelidir.
+5. Pilot **PASS** ise [güncel yönergede](../docs/STUDENT_PILOT_GATE.md) gösterilen tam 50 koşuya geçin. Kod derlenmiş fakat pilot FAIL ise **tam kampanyayı başlatmayın**, hata çıktısını paylaşın.
+6. P03, P12, P14, P15 için bu ortak script geçerli değildir; [özel starter yönergesine](../docs/ADVANCED_STARTERS.md) bakın.
+
+**Kaynak güvenliği:** ns-3 `scratch/` altındaki farklı içerikli C++ dosyası otomatik ezilmez. Önceden üretilmiş CSV/manifest otomatik silinmez. Gerçek çalışmada kalibrasyon ve aktarım SHA-256 kilidi doğrulanır; dry-run bunu doğrulamaz.
+
+**Tekrarlanabilirlik:** Private repo'nuzda starter commit SHA, ns-3 sürümü, JSON sürümü ve SHA-256, core matrix, seed/run ve çalıştırma komutlarını kaydedin.

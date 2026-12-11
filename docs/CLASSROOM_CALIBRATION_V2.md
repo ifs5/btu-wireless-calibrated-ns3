@@ -60,7 +60,7 @@ python3 scripts/run_matrix.py \
   --dry-run
 ```
 
-**Dry-run çalıştırma değildir.** Gerçek ns-3.48 compile/smoke-test tamamlanmadan tam core deneyin çalıştığı ilan edilmez. P03/P12/P14/P15 özel starter gerektirir ve common runner çalıştırmaz.
+**Güncel çalışma izni:** `--dry-run` gerçek simülasyon değildir. P01/P02/P04–P11/P13/P16 grupları, **kendi ortamlarında [P0/P1 öğrenci pilotu](STUDENT_PILOT_GATE.md) PASS** olduktan sonra tam core deneylerini başlatabilir; eğitmenin merkezi smoke-test kapanışını beklemek gerekmez. P03/P12/P14/P15 özel starter gerektirir.
 
 Öğrencilerin `matrix.json` dosyalarını ve Pxx kodlama görevlerini değiştirmiyoruz. Bu güncelleme **ortak deney girdisidir**, çözüm kodu değildir. Makale/hedef yayın amacı yoktur.
 

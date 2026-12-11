@@ -13,18 +13,11 @@ Bu çalışma bir literatür özeti değildir. Tüm gruplar aynı araştırma ak
 
 `ÖLÇ -> KALİBRE ET -> DOĞRULA -> SİMÜLE ET -> ANALİZ ET -> AÇIKLA`
 
-Kalibrasyonun öncelikli kaynağı **3. hafta LOS RSSI-mesafe ölçümleridir**. **Eski beş kişilik 6 laboratuvar grubu (L01–L06)** altı ölçüm birimidir; yeni ikili proje grupları bu sayıyı artırmaz.
+### Uygulanmakta olan 11 Aralık 2026 kalibrasyon kararı
 
-### Kalibrasyon karar süreci
+Beş farklı laboratuvar grubunun teslim ettiği **125 ölçüm** üzerinden `class_calibration_v2` hazırlandı; yüzdelik ölçümlere yaklaşık dBm eşlemesi uygulandı, grupların (n) değerlerinden eşit ağırlıklı medyan ve Q1/Q3 hesaplandı. **Yeni öğrenci ölçümü istenmiyor.** P0=2, P1=0.489060, P2=0.321420, P3=1.650886. Bantlar arasında ortak n kabul edilmesi ders modeli varsayımıdır; frekansa özgü 1m Friis loss kullanılır. Eski 5 GHz/dört-grup/hafta 6 planı geçersizdir. [Güncel kaynak ve kısıtlar](CLASSROOM_CALIBRATION_V2.md).
 
-1. 5. haftada L01–L06 ham dosyaları toplanır. dBm, en az üç farklı mesafe ve her mesafede en az üç tekrar, aynı AP/BSSID, aynı band, karşılaştırılabilir LOS rota ve izlenebilir cihaz/oturum şartları kontrol edilir.
-2. En az dört eski grup seti geçerliyse **her lab grubu için tek n** hesaplanır ve geçerli grup n değerleri birleştirilir. Geçerli grup sayısı dörtten azsa L01–L06 ekipleri 5. haftada aynı 5 GHz AP, rota, cihaz ve yöntemle 1/2/4/8/12 m ve üçer tekrardan oluşan yeni ortak ölçüm yapar. İki kampanya gelişigüzel karıştırılmaz.
-3. Her grubun LOS fit eğimi `m` için `n=-m/10`. Sınıf P1 = geçerli grup n medyanı; P2=Q1 ve P3=Q3 (`QUARTILE.INC`).
-4. Eğitmen 6. haftada `class_calibration_v1` sürümünü kaynak/ret gerekçeleriyle birlikte açıklar. Public repodaki mevcut `calibrated-channel.json` **sentetik örnektir, gerçek sınıf kalibrasyonu değildir**.
-
-**Sayısal örnek (gerçek ölçüm değildir):** `n=[1.60, 1.90, 2.10, 2.30, 2.50, 2.90]` → P0=2; P1 medyan=2.20; P2 Q1=1.95; P3 Q3=2.45. P2 ve P3 ayrı medyanlar değil, alt/üst çeyreklerdir.
-
-**Önemli P09 uyarısı:** 5 GHz'de elde edilen `n` değerini 2.4 GHz'e aktarmak yalnız kontrollü varsayımdır; 2.4 GHz için ölçüm-temelli kalibrasyon iddiasında bulunulmaz.
+**Ortak starter grupları**, eğitmenin merkezi test onayını beklemeksizin **kendi ns-3.48 P0/P1 pilotu PASS** olunca tam core deneylere geçebilir. P03/P12/P14/P15 özel başlangıç gerektirir. [Pilot kontrolü](STUDENT_PILOT_GATE.md).
 
 ## Ortak propagation durumları
 
