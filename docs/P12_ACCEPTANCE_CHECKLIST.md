@@ -19,7 +19,8 @@
 
 ## Öğrencinin ölçüm/kod katkısı
 
-- [ ] Her BSS için ayrı **tx/rx paketleri, throughput, PDR ve gecikme** raporlanıyor. İstasyon/grup eşlemesi için kaynak IP/port/BSSID kanıtı korunuyor.
+- [ ] Her BSS için ayrı **tx/rx paketleri, throughput, PDR ve gecikme** raporlanıyor.
+- [ ] `FlowMonitor.rxBytes` IP başlıklarını içerir; bu nedenle IP-layer throughput ile application payload goodput farklıdır. Metrik tanımları raporda açık. İstasyon/grup eşlemesi için kaynak IP/port/BSSID kanıtı korunuyor.
 - [ ] Per-BSS teslim edilen byte/packet toplamları ortak aggregate ile tutarlı; boş/0 paket durumunda tanımsız PDR yanlışlıkla %0 başarı diye yorumlanmıyor.
 - [ ] Jain fairness hangi akışların üzerinden hesaplandığıyla açıklanmış; iki BSS'yi karıştıran bir sayaç hatası yok.
 - [ ] En az bir pozitif, bir sınır/olumsuz test var: örneğin eşleşmeyen kanal ayarı, yanlış BSSID veya 0 paket durumunun doğru saptanması.
