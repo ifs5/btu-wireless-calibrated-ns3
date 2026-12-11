@@ -7,7 +7,7 @@
 - [x] Onaylı v2 JSON + SHA-256 kilidi yayımlandı; v1 tarihsel dosya olarak korundu.
 - [x] Dry-run, mevcut sonuç koruması, SHA-256 ve işlemden önce onay kontrolleri tasarlandı.
 - [x] Ortak starter'lar için geçici P0/P1 mini-matrix ve CSV doğrulama aracı eklendi.
-- [x] Güncel **v2 + pilot** Python testleri GitHub Actions üzerinde **29/29 PASS**; gerçek ns-3.48 motoru kullanılmadı. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48769369256).
+- [x] Güncel **v2 + pilot** Python testleri GitHub Actions üzerinde **63/63 PASS**; gerçek ns-3.48 motoru kullanılmadı. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48858290777).
 - [ ] Eğitmenin ayrı ns-3.48 ortamında gerçek common C++ derleme/smoke-test kanıtı elde edildi.
 - [ ] P01 P0/P1 ve P06 pilotu için fiziksel özellik anlamlandırma denetimi yapıldı.
 
@@ -30,10 +30,10 @@ Merkezi PASS **henüz ilan edilmemiştir**, fakat bir ortak-starter grubunun ken
 |---|---|---|
 | P03 | İki hidden STA→AP, RTS OFF, UDP, temel CSV | RTS ON/OFF, retry/drop kanıtı |
 | P12 | İki AP/BSS + iki STA grubu ve UDP aynı kanal **minimum same-channel kaynak ns-3.48 P0/P1 smoke PASS** | same/separate kanal planı, association kanıtı, per-BSS metrik |
-| P14 | **QoS-capable AP/STA, iki mantıksal UDP sınıfı ve lightBE minimum kaynak yayımlandı; ns-3.48 CI doğrulaması açık** | Gerçek ToS→AC, heavyBE, per-class delay/PDR/throughput ve MAC trace |
+| P14 | **QoS AP/STA + iki mantıksal UDP sınıfı; lightBE P0/P1 gerçek ns-3.48 smoke PASS** | Gerçek ToS→AC, heavyBE, per-class delay/PDR/throughput ve MAC trace |
 | P15 | HE AP→çoklu STA downlink UDP, OFDMA OFF | scheduler ON/OFF, per-STA KPI, gerçek DL MU trace |
 
-**P12 aynı-kanal başlangıç kodu gerçek ns-3.48 testinde P0/P1 PASS** ([kanıt](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850)); `separate` mekanizması öğrencide kalır. P14 minimum C++ kaynak yayımlandı (gerçek smoke-test açık); P03/P15 için asgari özel starter ihtiyacı açık. Bu özel starter'lar mevcut ortak repo koşusunun PASS olmasıyla doğrulanmış sayılmaz. Öğrenciler beklerken rapor/analiz ve test hazırlığını ilerletebilir; gerekli minimum altyapı gecikmesi eğitmen sorumluluğudur.
+**P12 aynı-kanal başlangıç kodu gerçek ns-3.48 testinde P0/P1 PASS** ([kanıt](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850)); `separate` mekanizması öğrencide kalır. P14 minimum gerçek ns-3.48 lightBE P0/P1 smoke [PASS](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48857399687); ToS→AC ve heavyBE öğrenci görevidir; P03/P15 için asgari özel starter ihtiyacı açık. Bu özel starter'lar mevcut ortak repo koşusunun PASS olmasıyla doğrulanmış sayılmaz. Öğrenciler beklerken rapor/analiz ve test hazırlığını ilerletebilir; gerekli minimum altyapı gecikmesi eğitmen sorumluluğudur.
 
 ## K3 — Teslim / değerlendirme
 

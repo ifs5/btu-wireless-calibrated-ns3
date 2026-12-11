@@ -90,7 +90,7 @@ Eğitmen, **projelerin hazır çözümünü** değil, doğru çalıştığı do�
 
 **[16 projenin ayrı öğrenci görevleri ve kabul ölçütleri](docs/STUDENT_WORK_CONTRACTS.md)** · **[Eğitmenin minimum starter / doğrulama kapıları](docs/INSTRUCTOR_FEASIBILITY_GATES.md)**
 
-**P12 için iki-BSS aynı-kanal minimum C++ başlangıcı yayımlandı**, ancak `separate` kanal modu ve BSS bazlı analiz öğrenci görevidir. [P12 yönergesi](docs/P12_STARTER_GUIDE.md). P14 minimum QoS/UDP lightBE kaynak ve pilot altyapısı da [yayımlandı](docs/P14_STARTER_GUIDE.md) (gerçek ns-3.48 smoke-test ayrıca doğrulanacak). P03/P15 özel starter'ları henüz tamamlanmadı. P12 minimum kaynağın gerçek ns-3.48 build ve aynı-kanal P0/P1 smoke testleri [PASS](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850); öğrenci `separate` mekanizması ve per-BSS sonuçları ayrıca test edilir.
+**P12 için iki-BSS aynı-kanal minimum C++ başlangıcı yayımlandı**, ancak `separate` kanal modu ve BSS bazlı analiz öğrenci görevidir. [P12 yönergesi](docs/P12_STARTER_GUIDE.md). P14 minimum QoS/UDP lightBE kaynak ve pilot altyapısı [yayımlandı](docs/P14_STARTER_GUIDE.md), gerçek ns-3.48 P0/P1 smoke [PASS](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48857399687); gerçek ToS→AC ve heavyBE öğrenci görevidir. P03/P15 özel starter'ları henüz tamamlanmadı. P12 minimum kaynağın gerçek ns-3.48 build ve aynı-kanal P0/P1 smoke testleri [PASS](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850); öğrenci `separate` mekanizması ve per-BSS sonuçları ayrıca test edilir.
 
 ## Starter kapsamı
 
@@ -116,7 +116,7 @@ Bu **public instructor repository** şunları içerir:
 
 ## Çalıştırma güvenliği
 
-Runner artık dry-run sırasında **hiçbir sonuç dosyasını silmez**. Gerçek koşuda `--calibration` ile eğitmenin onayladığı dosya açıkça verilmelidir; mevcut CSV üzerine izinsiz yazılmaz ve tamamlama SHA-256 manifest'i oluşturulur. Önceki temel güvenlik testleri raporlandı; **29 Python testi GitHub Actions üzerinde PASS; eğitmenin gerçek ns-3.48 merkezi smoke-test'i hâlâ açık**. Bu, yerel pilotu PASS olan common öğrenci gruplarının ilerlemesine engel değildir. [Güvenli runner kılavuzu](docs/RUNNER_KULLANIMI.md) · [29 testin başarılı CI kaydı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48769369256).
+Runner artık dry-run sırasında **hiçbir sonuç dosyasını silmez**. Gerçek koşuda `--calibration` ile eğitmenin onayladığı dosya açıkça verilmelidir; mevcut CSV üzerine izinsiz yazılmaz ve tamamlama SHA-256 manifest'i oluşturulur. Önceki temel güvenlik testleri raporlandı; **63 Python testi GitHub Actions üzerinde PASS; eğitmenin gerçek ns-3.48 merkezi smoke-test'i hâlâ açık**. Bu, yerel pilotu PASS olan common öğrenci gruplarının ilerlemesine engel değildir. [Güvenli runner kılavuzu](docs/RUNNER_KULLANIMI.md) · [63 testin başarılı CI kaydı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48858290777).
 
 ## Öğrenci belgeleri
 
