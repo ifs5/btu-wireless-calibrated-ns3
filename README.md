@@ -116,7 +116,7 @@ Bu **public instructor repository** şunları içerir:
 
 ## Çalıştırma güvenliği
 
-Runner artık dry-run sırasında **hiçbir sonuç dosyasını silmez**. Gerçek koşuda `--calibration` ile eğitmenin onayladığı dosya açıkça verilmelidir; mevcut CSV üzerine izinsiz yazılmaz ve tamamlama SHA-256 manifest'i oluşturulur. Önceki temel güvenlik testleri raporlandı; **yeni v2/pilot testlerinin bağımsız sonucu ve eğitmenin gerçek ns-3.48 merkezi smoke-test'i hâlâ açık**. Bu, yerel pilotu PASS olan common öğrenci gruplarının ilerlemesine engel değildir. [Güvenli runner kılavuzu](docs/RUNNER_KULLANIMI.md).
+Runner artık dry-run sırasında **hiçbir sonuç dosyasını silmez**. Gerçek koşuda `--calibration` ile eğitmenin onayladığı dosya açıkça verilmelidir; mevcut CSV üzerine izinsiz yazılmaz ve tamamlama SHA-256 manifest'i oluşturulur. Önceki temel güvenlik testleri raporlandı; **29 Python testi GitHub Actions üzerinde PASS; eğitmenin gerçek ns-3.48 merkezi smoke-test'i hâlâ açık**. Bu, yerel pilotu PASS olan common öğrenci gruplarının ilerlemesine engel değildir. [Güvenli runner kılavuzu](docs/RUNNER_KULLANIMI.md) · [29 testin başarılı CI kaydı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48769369256).
 
 ## Öğrenci belgeleri
 

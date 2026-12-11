@@ -12,7 +12,7 @@
 
 ## 2. Eğitmen bağımsız kalite kontrolleri — **öğrenciyi bekletmeyen**
 
-- [ ] `python3 -m unittest discover -s tests -v` tüm güncel testler geçti (önceki 12 fake-ns3 testi geçmiş olsa da **v2 ve pilot değişiklikleri yeniden doğrulanmadı**).
+- [x] `python3 -m unittest discover -s tests -v`: **29/29 PASS** (GitHub Actions, 11 Aralık 2026). Bu **fake ns-3/Python** doğrulamasıdır, gerçek ns-3.48 çalışma testi değildir. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48769369256).
 - [ ] Ayrı ns-3.48 ortamında common C++ derleme ve bir P0/P1 **gerçek koşu** doğrulandı.
 - [ ] CSV `validate_results.py`, `aggregate_results.py`, manifest hash ve birim tutarlılığı kontrol edildi.
 - [ ] 12 common projenin en az bir pilot senaryosu bağımsız doğrulandı.

@@ -83,7 +83,7 @@ Ayrıntılı repo kullanımı: [`REPO_KULLANIMI.md`](REPO_KULLANIMI.md)
 
 ## Starter teslim koşulu
 
-Mevcut `calibration/outputs/calibrated-channel.json` bir DEMO'dur. Öğrenciler, gerçek `class_calibration_v1` ve öğretmen tarafından test edilmiş ns-3.48 release açıklanmadan full core run başlatmamalıdır. P03/P12/P14/P15 ayrıca özel starter gerektirir.
+`calibration/outputs/calibrated-channel.json` yalnız demo dosyasıdır; **gerçek deneylerde `class_calibration_v2.json` kullanılmalıdır.** Öğrenci, kendi ns-3.48 ortamında P0/P1 pilotu PASS olduğunda merkezî eğitmen onayını beklemeksizin tam core koşulara başlayabilir. P03/P12/P14/P15 özel starter gerektirir ve ortak runner ile çalıştırılamaz.
 
 ## 16 konunun açıklaması
 

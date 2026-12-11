@@ -7,7 +7,7 @@
 - [x] Onaylı v2 JSON + SHA-256 kilidi yayımlandı; v1 tarihsel dosya olarak korundu.
 - [x] Dry-run, mevcut sonuç koruması, SHA-256 ve işlemden önce onay kontrolleri tasarlandı.
 - [x] Ortak starter'lar için geçici P0/P1 mini-matrix ve CSV doğrulama aracı eklendi.
-- [ ] Güncel **v2 + pilot** testlerinin tümü bağımsız çalıştırılarak geçti.
+- [x] Güncel **v2 + pilot** Python testleri GitHub Actions üzerinde **29/29 PASS**; gerçek ns-3.48 motoru kullanılmadı. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48769369256).
 - [ ] Eğitmenin ayrı ns-3.48 ortamında gerçek common C++ derleme/smoke-test kanıtı elde edildi.
 - [ ] P01 P0/P1 ve P06 pilotu için fiziksel özellik anlamlandırma denetimi yapıldı.
 

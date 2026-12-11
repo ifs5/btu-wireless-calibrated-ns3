@@ -27,7 +27,7 @@ Aracın oluşturduğu kayıtlar:
 - `results/P06_pilot.csv.manifest.json`: kullanılan kalibrasyon/matrix/starter SHA-256 değerleri ve tamamlanma bilgisi.
 - `results/P06_pilot_check.json`: koşuların **PASS** olup olmadığı ve denetlenen senaryo kimlikleri.
 
-Pilot, P0/P1 model etiketlerini, `path_loss_exponent` değerlerini, bandı, mesafeyi, frekansa uygun 1 m Friis kaybını, pozitif/toplam KPI alanlarını, tekrar sayısını ve CSV kimliklerini denetler. Başarısızsa konsolda **PILOT FAILED** görülür; tam matrise geçmeyin. Eski pilot sonuçları izinsiz silinmez. Aynı pilotu bilinçli yeniden yapmak için `--overwrite` kullanılır.
+Pilot, P0/P1 model etiketlerini, `path_loss_exponent` değerlerini, bandı, mesafeyi, frekansa uygun 1 m Friis kaybını, negatif olmayan/uygun aralıktaki KPI alanlarını, tekrar sayısını ve CSV kimliklerini denetler. Başarısızsa konsolda **PILOT FAILED** görülür; tam matrise geçmeyin. Eski pilot sonuçları izinsiz silinmez. Aynı pilotu bilinçli yeniden yapmak için `--overwrite` kullanılır.
 
 **P06 pilot kontrol değerleri:** `band_ghz=5.0`, `distance_m=2`, `reference_loss_db≈46.427183`, `P0 n=2.0`, `P1 n=0.489060`. Bu 5 GHz ölçümünden elde edilmiş n değil, ders için kabul edilen bantlar arası ortak n varsayımıdır.
 
@@ -59,6 +59,6 @@ P03/P12/P14/P15 için **bu ortak pilot uygulanmaz**. Bu projeler özel starter v
 
 ## E. Pedagojik görev değişmedi
 
-Pilot ve tam runner, otomasyon altyapısıdır. **Başarılı 50 run tek başına proje teslimi değildir.** Her grubun [STUDENT_TASKS.md](../projects/P06/STUDENT_TASKS.md) gibi kendi Pxx görev belgesindeki kod değişikliği, otomatik kabul testi, grafik, açıklama ve `AI_USAGE.md` yükümlülükleri sürer.
+Pilot ve tam runner, otomasyon altyapısıdır. **Başarılı 50 run tek başına proje teslimi değildir.** Her grubun kendi `projects/Pxx/STUDENT_TASKS.md` görev belgesindeki kod değişikliği, otomatik kabul testi, grafik, açıklama ve `AI_USAGE.md` yükümlülükleri sürer.
 
 **Not:** GitHub'da güncel pilot aracı ve Python testleri sağlanmıştır; eğitmenin bağımsız gerçek ns-3.48 sistemi üzerinde merkezi P01 smoke-test hâlâ doğrulanmamıştır. Bu durum öğrencinin kendi ortamında PASS alması halinde bekleme nedeni değildir.
