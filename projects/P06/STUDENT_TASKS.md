@@ -10,7 +10,7 @@ AP–client mesafesindeki artış, path loss üzerinden throughput, delay ve PDR
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 2/5/10/15/20 m mesafe karşılaştırmalı ortak ağ hazır.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 Mesafe-KPI analiz modülü ve önceden seçilmiş PDR eşiğine göre en uzak deney noktasını bulan program geliştir.

@@ -10,7 +10,7 @@ Bir Wi-Fi hücresi hangi offered load seviyesinde unsaturated durumdan saturated
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 Offered-load parametresi ile UDP trafik kuran ortak baseline hazır.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 Toplam offered load ile teslim edilen goodput'u ayrı hesapla; önceden belgelenmiş bir doyum/eşik algoritması yaz; iki propagation modeli için uygula.

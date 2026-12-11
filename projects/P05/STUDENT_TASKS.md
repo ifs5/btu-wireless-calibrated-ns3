@@ -10,7 +10,7 @@ Measurement-calibrated log-distance model, textbook n=2 modele göre tahmin edil
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 P0/P1/P2/P3 ve mesafe kombinasyonlarının 80 core run'ı matris içinde hazır.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 Log-distance path-loss kestirim kodunu yaz; dört modelin teorik sinyal ve ağ-KPI duyarlılığını eşleştir; ölçülmüş hold-out varsa bağımsız RMSE ekle.

@@ -10,7 +10,7 @@ Transmit power, calibrated channel altında kullanılabilir coverage bölgesini 
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 8 m sabit uzaklık, 8/11/14/17/20 dBm güç durumları ve KPI hazır.
 
-**Önemli:** Mevcut ortak ns-3 C++ kodu bulunmasına rağmen ns-3.48 compile/smoke-test henüz onaylanmadı.
+**Güncel izin:** Eğitmenin merkezî ns-3.48 smoke-test onayını beklemeniz gerekmez. Kendi ortamınızda [`student_pilot.py`](../../scripts/student_pilot.py) ile P0/P1 pilotu **PASS** olunca tam zorunlu deney matrisini çalıştırabilirsiniz. [Adım adım yönerge](../../docs/STUDENT_PILOT_GATE.md). Pilot, aşağıdaki öğrencinin kodlama/kabul görevini yerine geçmez.
 
 ## 3. Öğrencinin geliştireceği işlev
 Bu **8 m koşulunda** önceden açıklanmış PDR hedefine ulaşan en düşük Tx power'ı bulan kod ve received-power değişimi denetimi yaz.
