@@ -1,0 +1,33 @@
+name: Python runner and student pilot checks
+
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'projects/**/matrix.json'
+      - '.github/workflows/runner-tests.yml'
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'projects/**/matrix.json'
+      - '.github/workflows/runner-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile Python sources
+        run: python3 -m compileall -q scripts tests
+      - name: Runner and pilot unit tests (fake ns-3, no real PHY validation)
+        run: python3 -m unittest discover -s tests -v
+      - name: Pilot CLI discoverability
+        run: python3 scripts/student_pilot.py --help
