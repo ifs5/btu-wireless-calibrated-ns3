@@ -13,9 +13,11 @@
 ## 2. Eğitmen bağımsız kalite kontrolleri — **öğrenciyi bekletmeyen**
 
 - [x] `python3 -m unittest discover -s tests -v`: **63/63 PASS** (GitHub Actions, 11 Aralık 2026). Bu **fake ns-3/Python** doğrulamasıdır, gerçek ns-3.48 çalışma testi değildir. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48858290777).
-- [ ] Ayrı ns-3.48 ortamında common C++ derleme ve bir P0/P1 **gerçek koşu** doğrulandı.
-- [ ] CSV `validate_results.py`, `aggregate_results.py`, manifest hash ve birim tutarlılığı kontrol edildi.
-- [ ] 12 common projenin en az bir pilot senaryosu bağımsız doğrulandı.
+- [x] Ayrı GitHub Actions Ubuntu ortamında **resmî ns-3.48 ortak C++ derleme + 7 atanmış common proje için toplam 16 P0/P1 gerçek koşu PASS** (P09 iki bantta 4). [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48861488848).
+- [x] **Pilot CSV `validate_results.py`, P0/P1 n/bant/Friis/KPI ve manifest varlığı kontrolleri PASS** (7 atanmış common proje). [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48861488848).
+- [ ] **Tam matris** için `aggregate_results.py`, tam sonuç manifest hash zinciri ve fiziksel anlamlılık ayrı kabul edilmedi; bu CI 16 pilot koşusunu sınar.
+- [x] **Atanan 7 common proje** (P01/P02/P04/P05/P06/P08/P09) için P0/P1 gerçek pilotlar PASS. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48861488848).
+- [ ] Atanmamış 5 common projenin (P07/P10/P11/P13/P16) gerçek ns-3.48 pilotları henüz bu kontrol kapsamında yapılmadı; **aktif öğrencileri engellemez**.
 - [ ] Tam öğrenci starter release etiketi/dondurulması (isteğe bağlı; geriye dönük zorunlu değil).
 - [ ] Public repo ve private öğrenci çalışma ağacı/AI kullanım kuralları duyuruldu.
 

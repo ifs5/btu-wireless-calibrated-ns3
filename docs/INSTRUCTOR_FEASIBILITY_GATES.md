@@ -8,10 +8,10 @@
 - [x] Dry-run, mevcut sonuç koruması, SHA-256 ve işlemden önce onay kontrolleri tasarlandı.
 - [x] Ortak starter'lar için geçici P0/P1 mini-matrix ve CSV doğrulama aracı eklendi.
 - [x] Güncel **v2 + pilot** Python testleri GitHub Actions üzerinde **63/63 PASS**; gerçek ns-3.48 motoru kullanılmadı. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48858290777).
-- [ ] Eğitmenin ayrı ns-3.48 ortamında gerçek common C++ derleme/smoke-test kanıtı elde edildi.
+- [x] GitHub Actions Ubuntu üzerinde **resmî ns-3.48 ile ortak C++ derleme ve atanmış 7 common proje için 16 gerçek pilot koşusu PASS**, P09 iki frekans bandı dahil. [CI kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48861488848).
 - [ ] P01 P0/P1 ve P06 pilotu için fiziksel özellik anlamlandırma denetimi yapıldı.
 
-Merkezi PASS **henüz ilan edilmemiştir**, fakat bir ortak-starter grubunun kendi pilotu PASS ise çalışmaya devam etmesi için bu kapıların kapanmasını beklemesi gerekmez.
+**Atanan 7 ortak proje için merkezi ns-3.48 minimum pilot doğrulaması PASS**. Bu, tam 50/80 koşuluk matrisleri, öğrenci kodunu, deney yorumlarını veya atanmamış 5 common projenin pilota kadar olan bütün konfigürasyonlarını doğrulamaz. Öğrencilerin kendi ortamlarındaki pilot PASS gerekliliği korunur.
 
 ## K1 — Öğrenci proje mekanizması ve kabul kanıtı
 
