@@ -1,0 +1,59 @@
+{
+  "schema_version": "coursework-1.0",
+  "calibration_id": "class_calibration_v1",
+  "status": "APPROVED_FOR_TEACHING_ONLY",
+  "description": "P0/P1/P2/P3 ns-3 starter compatibility; P1 is a single-source measured 2.4 GHz fit, NOT a true six-group class median.",
+  "data_origin": "single_source_24ghz_direct_dbm",
+  "band_ghz": 2.4,
+  "reference_distance_m": 1.0,
+  "reference_loss_db": 40.052008,
+  "reference_loss_method": "1-m Friis at 2.4 GHz; do not use RSSI intercept as path loss",
+  "n_textbook": 2.0,
+  "n_median": 2.318706,
+  "n_q1": 2.181795,
+  "n_q3": 2.632628,
+  "n_iqr": 0.450833,
+  "unit_count": 1,
+  "n_field_semantics": {
+    "n_median": "Legacy runner field; actual meaning is one-group primary fitted n; NOT a class median",
+    "n_q1": "Leave-one-distance-out 25% sensitivity quantile; NOT group Q1",
+    "n_q3": "Leave-one-distance-out 75% sensitivity quantile; NOT group Q3"
+  },
+  "primary_selection": {
+    "source_id": "DBM-01",
+    "distance_m_used": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "samples_per_distance": 5,
+    "rows_used": 20,
+    "excluded_distance_m": [
+      12
+    ],
+    "exclusion_reason": "12 m records ch11 while 1-8 m record ch1"
+  },
+  "full_record_comparison": {
+    "n_all_25_rows": 1.978643,
+    "n_primary_20_rows": 2.318706
+  },
+  "percent_conversion": {
+    "formula": "dBm_proxy = -100 + signal_percent/2",
+    "policy": "not exact receiver dBm; uncertain for unknown platform; percentile-fitted sources excluded from P1",
+    "sources_converted": [
+      "PCT-01",
+      "PCT-02",
+      "PCT-03"
+    ]
+  },
+  "quantile_method": "QUARTILE.INC of four leave-one-distance-out fits (sensitivity only)",
+  "quality_limitations": [
+    "one independent measurement unit",
+    "personal hotspot rather than G Block selected campus AP",
+    "unknown TX power and antenna pattern",
+    "channel drift at 12 m",
+    "5 GHz is a theoretical same-n transfer, not a measured calibration"
+  ],
+  "scientific_claim": "teaching model / scenario input only; not independently validated site-specific channel model"
+}
