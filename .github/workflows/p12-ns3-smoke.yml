@@ -1,0 +1,55 @@
+name: P12 ns-3.48 real compile and same-channel baseline smoke
+
+on:
+  push:
+    paths:
+      - 'ns3/p12-two-bss-starter.cc'
+      - 'scripts/p12_starter_pilot.py'
+      - '.github/workflows/p12-ns3-smoke.yml'
+  workflow_dispatch:
+
+jobs:
+  p12-real-ns3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download pinned ns-3.48 official release
+        run: |
+          curl -fL --retry 3 -o ns-3.48.tar.bz2 https://www.nsnam.org/release/ns-3.48.tar.bz2
+          tar xjf ns-3.48.tar.bz2
+      - name: Configure targeted ns-3.48 modules
+        run: |
+          cd ns-3.48
+          ./ns3 configure --disable-examples --disable-tests --enable-modules=core,network,mobility,wifi,internet,applications,flow-monitor
+      - name: Compile instructor P12 minimum starter
+        run: |
+          cp ns3/p12-two-bss-starter.cc ns-3.48/scratch/
+          cd ns-3.48
+          ./ns3 build scratch/p12-two-bss-starter
+      - name: Smoke-test same-channel P0 and P1
+        run: |
+          cd ns-3.48
+          ./ns3 run "scratch/p12-two-bss-starter --channelPlan=same --scenarioId=same-P0 --modelLabel=P0-textbook --pathLossExponent=2 --referenceLossDb=46.427183 --outputCsv=p12-ci-smoke.csv" --no-build
+          ./ns3 run "scratch/p12-two-bss-starter --channelPlan=same --scenarioId=same-P1 --modelLabel=P1-calibrated --pathLossExponent=0.489060 --referenceLossDb=46.427183 --outputCsv=p12-ci-smoke.csv" --no-build
+          python3 ../scripts/validate_results.py p12-ci-smoke.csv
+          python3 - <<'PY'
+          import csv
+          with open("p12-ci-smoke.csv",newline="") as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==2, f"expected 2 rows, got {len(rows)}"
+          assert [x["scenario_id"] for x in rows]==["same-P0","same-P1"]
+          assert all(x["channel_plan"]=="same" for x in rows)
+          assert [round(float(x["path_loss_exponent"]),6) for x in rows]==[2.0,0.489060]
+          assert all(float(x["aggregate_throughput_mbps"])>0 for x in rows)
+          print("P12_REAL_NS3_SMOKE_PASS", [(r["scenario_id"],r["aggregate_throughput_mbps"]) for r in rows])
+          PY
+      - name: Prove separate is reserved for student implementation
+        run: |
+          cd ns-3.48
+          if ./ns3 run "scratch/p12-two-bss-starter --channelPlan=separate --scenarioId=separate-P0" --no-build > p12-student-todo.log 2>&1; then
+            echo "ERROR: instructor starter unexpectedly implemented separate channel"
+            exit 1
+          fi
+          grep -q "student task" p12-student-todo.log
+          echo "EXPECTED_STUDENT_TODO_FAIL_CLOSED"
