@@ -1,5 +1,7 @@
 # P12 — Eğitmen minimum starter ve öğrenci geliştirme akışı
 
+> **11 Aralık 2026 — Eğitmen minimum starter doğrulaması: PASS.** Resmî ns-3.48 gerçek C++ build ve aynı-kanal P0/P1 koşuları başarılı: P0 throughput **20.457498 Mbps**, P1 throughput **20.458480 Mbps**; her ikisinde UDP teslimi var. `channelPlan=separate` isteğinin öğrenci TODO nedeniyle fail-closed reddedilmesi de doğrulandı. [Bağımsız GitHub Actions kanıtı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850). **Bu sonuç ayrı kanal mekanizması, BSSID/association kanıtı veya öğrenci çözümünün kabulü değildir.**
+
 **Kapsam:** P12'yi alan **Grup 9 ve Grup 10**. Zorunlu deney: 4 senaryo × 5 seed/run = **20 simülasyon**. Bu dosya iki grup için aynı minimum ağ altyapısını tanımlar; öğrencilerin projelerine ait geliştirme kodunu vermez.
 
 ## 1. Eğitmenin sağladığı somut altyapı
@@ -74,11 +76,15 @@ Bu otomasyon **yalnız CSV kimlik/parametre, temel metrik aralığı, bütünlü
 
 **Önemli kaynak güvenliği:** C++ dosyası ns-3 `scratch/p12-student.cc` içine yalnız içerik eşleşiyorsa kopyalanır. Farklı dosya varsa sessizce ezilmez. Öğrenci özel kaynak değişikliği yapınca kendi `scratch` kopyasını bilinçli güncelleyip pilotu yeniden çalıştırır. Ham CSV üzerine yazma yalnız açık `--overwrite` ile mümkündür.
 
-## 5. Öğrenci teslim kabul listesi
+## 5. Başlangıç smoke-test'ten çıkarılacak ders
+
+Mevcut 10 STA × 2 Mbps/STA yük altında P0/P1 aynı-kanal throughput değerleri hemen hemen aynıdır (**yaklaşık 20.46 Mbps**). Bunun nedeni trafik yükünün her zaman WLAN'ı doyurmamasıdır. **Öğrenci same/separate karşılaştırmasında mutlaka belirli büyüklükte ceza veya kazanım bulmak zorunda değildir.** Ek yüksek trafik yükü deneyleri yapılacaksa **core 20 koşuluk matrise dokunulmadan**, ayrı `exploratory` etiketli uzantı olarak raporlanabilir. Kaynağın beacon jitter özelliği iki AP'nin beacon yayınlarının yapay biçimde sürekli aynı ana denk gelmesini engellemek için etkinleştirilmiştir.
+
+## 6. Öğrenci teslim kabul listesi
 
 Her iki P12 grubunun aynı ölçütlerle değerlendirilmesi için [P12 kabul kontrol listesi](P12_ACCEPTANCE_CHECKLIST.md) kullanılacaktır. Liste kaynak kodu değil, doğrulama ve teslim gereksinimlerini içerir.
 
-## 6. Eğitmen ile öğrenci sorumluluğu
+## 7. Eğitmen ile öğrenci sorumluluğu
 
 | Görev | Sorumlu |
 |---|---|

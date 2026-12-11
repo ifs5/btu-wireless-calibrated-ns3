@@ -29,11 +29,11 @@ Merkezi PASS **henüz ilan edilmemiştir**, fakat bir ortak-starter grubunun ken
 | Proje | Önce gerekli minimum iskelet | Öğrencinin devam eden işi |
 |---|---|---|
 | P03 | İki hidden STA→AP, RTS OFF, UDP, temel CSV | RTS ON/OFF, retry/drop kanıtı |
-| P12 | İki AP/BSS + iki STA grubu ve UDP aynı kanal **kaynak hazır; ns-3.48 CI doğrulaması ayrı kapı** | same/separate kanal planı, association kanıtı, per-BSS metrik |
+| P12 | İki AP/BSS + iki STA grubu ve UDP aynı kanal **minimum same-channel kaynak ns-3.48 P0/P1 smoke PASS** | same/separate kanal planı, association kanıtı, per-BSS metrik |
 | P14 | QoS-capable AP/STA ve iki sınıf trafik | ToS→AC, BE yük koşulları, per-class delay |
 | P15 | HE AP→çoklu STA downlink UDP, OFDMA OFF | scheduler ON/OFF, per-STA KPI, gerçek DL MU trace |
 
-**P12 özelinde aynı-kanal başlangıç kodu yayımlandı; `separate` mekanizması öğrencide kalır.** P14/P03/P15 için asgari özel starter ihtiyacı açık. Bu özel starter'lar mevcut ortak repo koşusunun PASS olmasıyla doğrulanmış sayılmaz. Öğrenciler beklerken rapor/analiz ve test hazırlığını ilerletebilir; gerekli minimum altyapı gecikmesi eğitmen sorumluluğudur.
+**P12 aynı-kanal başlangıç kodu gerçek ns-3.48 testinde P0/P1 PASS** ([kanıt](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850)); `separate` mekanizması öğrencide kalır. P14/P03/P15 için asgari özel starter ihtiyacı açık. Bu özel starter'lar mevcut ortak repo koşusunun PASS olmasıyla doğrulanmış sayılmaz. Öğrenciler beklerken rapor/analiz ve test hazırlığını ilerletebilir; gerekli minimum altyapı gecikmesi eğitmen sorumluluğudur.
 
 ## K3 — Teslim / değerlendirme
 

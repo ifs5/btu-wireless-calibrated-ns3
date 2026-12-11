@@ -26,7 +26,7 @@ Yararlı resmî referanslar:
 
 **11 Aralık güncellemesi:** Eğitmen [`p12-two-bss-starter.cc`](../ns3/p12-two-bss-starter.cc) içinde **iki gerçek AP, iki ayrı STA grubu, aynı-kanal UDP ve P0/P1** temelini hazırladı. Bu dosya **yalnız `same` modunu** uygular. `--channelPlan=separate`, gerçek BSSID/association denetimi ve per-BSS KPI hesapları öğrencinin görevidir. Eğitmenin [pilot aracı](../scripts/p12_starter_pilot.py) ve öğrencinin [4/20 koşuluk sürücüsü](../scripts/run_p12_matrix.py) ayrıdır. Ayrıntılı [P12 yönergesi](P12_STARTER_GUIDE.md).
 
-Core karşılaştırma: same-channel vs separate-channel BSS. Topoloji sabit olmalıdır. Kaynak yayımlanmış olması tek başına gerçek ns-3.48 build/smoke PASS kanıtı değildir.
+Core karşılaştırma: same-channel vs separate-channel BSS. Topoloji sabit olmalıdır. Eğitmen minimum kaynak için **gerçek ns-3.48 build + same-P0/P1 UDP smoke PASS** kaydedildi ([GitHub Actions](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850)). Bu, öğrenci `separate` mekanizmasının tamamlandığı anlamına gelmez.
 
 ## P14 — EDCA / QoS
 

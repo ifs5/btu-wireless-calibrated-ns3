@@ -90,7 +90,7 @@ Eğitmen, **projelerin hazır çözümünü** değil, doğru çalıştığı do�
 
 **[16 projenin ayrı öğrenci görevleri ve kabul ölçütleri](docs/STUDENT_WORK_CONTRACTS.md)** · **[Eğitmenin minimum starter / doğrulama kapıları](docs/INSTRUCTOR_FEASIBILITY_GATES.md)**
 
-**P12 için iki-BSS aynı-kanal minimum C++ başlangıcı yayımlandı**, ancak `separate` kanal modu ve BSS bazlı analiz öğrenci görevidir. [P12 yönergesi](docs/P12_STARTER_GUIDE.md). P03/P14/P15 özel starter'ları henüz tamamlanmadı. P12 minimum kaynağın gerçek ns-3.48 derleme ve smoke sonucu ayrıca doğrulanacaktır.
+**P12 için iki-BSS aynı-kanal minimum C++ başlangıcı yayımlandı**, ancak `separate` kanal modu ve BSS bazlı analiz öğrenci görevidir. [P12 yönergesi](docs/P12_STARTER_GUIDE.md). P03/P14/P15 özel starter'ları henüz tamamlanmadı. P12 minimum kaynağın gerçek ns-3.48 build ve aynı-kanal P0/P1 smoke testleri [PASS](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850); öğrenci `separate` mekanizması ve per-BSS sonuçları ayrıca test edilir.
 
 ## Starter kapsamı
 

@@ -10,7 +10,7 @@ Komşu same-channel BSS, separated-channel baseline’a göre performansı ne ka
 ## 2. Eğitmenin sağlayacağı en küçük çalışan temel
 Eğitmen iki AP, onlara bağlı iki ayrı STA kümesi, aynı-kanal UDP, P0/P1 ve aggregate CSV içeren **[minimum P12 başlangıcını](../../ns3/p12-two-bss-starter.cc)** yayımladı. Kendi sisteminizde [P12 aynı-kanal pilotunu](../../docs/P12_STARTER_GUIDE.md) çalıştırabilirsiniz.
 
-**Önemli:** Bu yalnız çalışmaya başlama iskeletidir. `channelPlan=separate` bilerek çalışmaz; ayrı PHY kanalının uygulanması, gerçek BSSID/association kanıtı ve per-BSS sayaçları öğrencinin geliştirme görevidir. Ortak `run_matrix.py` P12 için kullanılmaz. Gerçek ns-3.48 merkezi CI kontrolü kapanana kadar derlenmiş/çalışır başlangıcın başarıyla doğrulandığı iddia edilmeyecektir.
+**Önemli:** Bu yalnız çalışmaya başlama iskeletidir. `channelPlan=separate` bilerek çalışmaz; ayrı PHY kanalının uygulanması, gerçek BSSID/association kanıtı ve per-BSS sayaçları öğrencinin geliştirme görevidir. Ortak `run_matrix.py` P12 için kullanılmaz. **Gerçek ns-3.48 minimum P0/P1 aynı-kanal smoke-test PASS** ([kanıt](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850)). Bu, öğrencinin geliştireceği separate-channel ve per-BSS modüllerinin doğrulaması değildir.
 
 ## 3. Öğrencinin geliştireceği işlev
 Same/separate channel planını uygula, gerçek BSSID/association kontrolü ekle, BSS başına throughput/PDR CSV üret.

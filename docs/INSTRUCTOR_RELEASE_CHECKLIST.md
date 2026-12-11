@@ -23,7 +23,7 @@
 
 - [ ] P03 hidden terminal ve RTS/CTS asgari başlangıcı.
 - [x] P12 iki-BSS **aynı-kanal minimum C++ kaynak kodu** ve öğrenci başlatma yönergesi yayımlandı. [P12 kılavuzu](P12_STARTER_GUIDE.md).
-- [ ] P12 kaynak dosyası **gerçek ns-3.48 üzerinde derlenip iki P0/P1 UDP smoke PASS** sonucu alındı (ayrı CI kapısı).
+- [x] P12 minimum C++ kaynağı **gerçek ns-3.48 üzerinde build ve iki P0/P1 UDP smoke PASS**; same-P0 **20.457498 Mbps**, same-P1 **20.458480 Mbps**. Separate modunun öğrenci TODO nedeniyle reddi doğrulandı. [CI kaydı](https://github.com/ifs5/btu-wireless-calibrated-ns3/actions/runs/48773618850).
 - [ ] P12 öğrenci `same/separate` kanal doğruluğu, association ve BSS metrik testleri (öğrenci sorumluluğu).
 - [ ] P14 QoS/EDCA sınıf bazlı başlangıç.
 - [ ] P15 HE downlink/OFDMA başlangıcı ve gerçek MU kanıtı.
